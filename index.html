@@ -35,226 +35,103 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:1
 ::-webkit-scrollbar{width:4px;}
 ::-webkit-scrollbar-track{background:var(--bg);}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
-
-/* ══════════════════════════════════════════════
-   SCAN LINE EFFECT
-══════════════════════════════════════════════ */
-body::after{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
-  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);
-}
-
-/* ══════════════════════════════════════════════
-   GLOW UTILITIES
-══════════════════════════════════════════════ */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);}
 .glow-cyan{text-shadow:0 0 20px rgba(0,229,255,.5);}
 .glow-green{text-shadow:0 0 20px rgba(0,230,118,.5);}
 .glow-amber{text-shadow:0 0 20px rgba(255,179,0,.5);}
 
-/* ══════════════════════════════════════════════
-   SCREENS
-══════════════════════════════════════════════ */
+/* SCREENS */
 .screen{display:none;min-height:100vh;}
 .screen.active{display:flex;flex-direction:column;}
 
-/* ══════════════════════════════════════════════
-   LANDING SCREEN
-══════════════════════════════════════════════ */
-#screen-landing{
-  align-items:center;justify-content:center;
-  padding:2rem;text-align:center;
-  background:radial-gradient(ellipse 80% 60% at 50% 30%, rgba(0,229,255,.04) 0%, transparent 70%);
-}
-.landing-logo{
-  font-family:var(--mono);font-size:clamp(2.5rem,8vw,5rem);
-  font-weight:400;letter-spacing:-.02em;line-height:1;
-  color:var(--cyan);text-shadow:0 0 40px rgba(0,229,255,.4), 0 0 80px rgba(0,229,255,.15);
-  margin-bottom:.5rem;
-}
+/* LANDING */
+#screen-landing{align-items:center;justify-content:center;padding:2rem;text-align:center;background:radial-gradient(ellipse 80% 60% at 50% 30%, rgba(0,229,255,.04) 0%, transparent 70%);}
+.landing-logo{font-family:var(--mono);font-size:clamp(2.5rem,8vw,5rem);font-weight:400;letter-spacing:-.02em;line-height:1;color:var(--cyan);text-shadow:0 0 40px rgba(0,229,255,.4), 0 0 80px rgba(0,229,255,.15);margin-bottom:.5rem;}
 .landing-logo span{color:var(--text2);}
-.landing-tagline{
-  font-size:1rem;color:var(--text2);letter-spacing:.15em;
-  text-transform:uppercase;margin-bottom:3rem;font-weight:400;
-}
-.name-form{
-  width:100%;max-width:420px;
-  background:var(--bg2);border:1px solid var(--border2);
-  border-radius:16px;padding:2rem;
-  box-shadow:0 0 40px rgba(0,229,255,.05);
-}
+.landing-tagline{font-size:1rem;color:var(--text2);letter-spacing:.15em;text-transform:uppercase;margin-bottom:3rem;font-weight:400;}
+.name-form{width:100%;max-width:420px;background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:2rem;box-shadow:0 0 40px rgba(0,229,255,.05);}
 .name-form h2{font-size:1rem;font-weight:600;color:var(--text2);margin-bottom:1.2rem;letter-spacing:.05em;text-transform:uppercase;}
-.name-input{
-  width:100%;background:var(--bg3);border:1px solid var(--border2);
-  border-radius:10px;padding:.75rem 1rem;
-  font-family:var(--mono);font-size:1.1rem;color:var(--cyan);
-  transition:border-color .2s,box-shadow .2s;
-}
+.name-input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:.75rem 1rem;font-family:var(--mono);font-size:1.1rem;color:var(--cyan);transition:border-color .2s,box-shadow .2s;}
 .name-input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.1);}
 .name-input::placeholder{color:var(--text3);}
-.btn-enter{
-  width:100%;margin-top:1rem;padding:.85rem;border:none;
-  border-radius:10px;background:var(--cyan);color:#000;
-  font-family:var(--sans);font-size:.95rem;font-weight:700;
-  cursor:pointer;letter-spacing:.05em;text-transform:uppercase;
-  transition:all .2s;
-}
+.btn-enter{width:100%;margin-top:1rem;padding:.85rem;border:none;border-radius:10px;background:var(--cyan);color:#000;font-family:var(--sans);font-size:.95rem;font-weight:700;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;transition:all .2s;}
 .btn-enter:hover{background:var(--cyan2);box-shadow:0 0 20px rgba(0,229,255,.3);}
-.landing-deco{
-  margin-top:3rem;display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;
-}
-.deco-stat{
-  font-family:var(--mono);font-size:.78rem;color:var(--text3);
-  display:flex;flex-direction:column;align-items:center;gap:.25rem;
-}
+.landing-deco{margin-top:3rem;display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;}
+.deco-stat{font-family:var(--mono);font-size:.78rem;color:var(--text3);display:flex;flex-direction:column;align-items:center;gap:.25rem;}
 .deco-stat strong{font-size:1.4rem;color:var(--text2);}
 
-/* ══════════════════════════════════════════════
-   APP LAYOUT
-══════════════════════════════════════════════ */
+/* GLOBAL NOTICE */
+.global-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.2);border-radius:8px;padding:.3rem .75rem;font-size:.78rem;color:var(--cyan);font-family:var(--mono);margin-top:.75rem;}
+
+/* APP LAYOUT */
 #screen-app{flex-direction:column;}
-.app-header{
-  background:var(--bg1);border-bottom:1px solid var(--border);
-  padding:.75rem 1.5rem;display:flex;align-items:center;
-  gap:1rem;flex-wrap:wrap;position:sticky;top:0;z-index:100;
-}
+.app-header{background:var(--bg1);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;position:sticky;top:0;z-index:100;}
 .app-logo{font-family:var(--mono);font-size:1.1rem;color:var(--cyan);white-space:nowrap;}
 .app-logo span{color:var(--text3);}
 .app-nav{display:flex;gap:.25rem;flex:1;flex-wrap:wrap;}
-.nav-item{
-  padding:.38rem .85rem;border-radius:8px;border:none;
-  background:none;color:var(--text2);cursor:pointer;
-  font-family:var(--sans);font-size:.82rem;font-weight:600;
-  transition:all .18s;white-space:nowrap;
-}
+.nav-item{padding:.38rem .85rem;border-radius:8px;border:none;background:none;color:var(--text2);cursor:pointer;font-family:var(--sans);font-size:.82rem;font-weight:600;transition:all .18s;white-space:nowrap;}
 .nav-item:hover{color:var(--text);background:var(--bg3);}
 .nav-item.active{background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(0,229,255,.2);}
-.app-user{
-  display:flex;align-items:center;gap:.65rem;
-  font-family:var(--mono);font-size:.82rem;
-}
-.user-avatar{
-  width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(135deg,var(--cyan),var(--purple));
-  display:flex;align-items:center;justify-content:center;
-  font-size:.85rem;font-weight:700;color:#000;flex-shrink:0;
-}
+.app-user{display:flex;align-items:center;gap:.65rem;font-family:var(--mono);font-size:.82rem;}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#000;flex-shrink:0;}
 .user-name{color:var(--text);font-weight:600;}
-.user-xp{
-  color:var(--amber);font-size:.78rem;
-  background:rgba(255,179,0,.08);border:1px solid rgba(255,179,0,.15);
-  border-radius:20px;padding:.18rem .65rem;
-}
+.user-xp{color:var(--amber);font-size:.78rem;background:rgba(255,179,0,.08);border:1px solid rgba(255,179,0,.15);border-radius:20px;padding:.18rem .65rem;}
 
-/* ══════════════════════════════════════════════
-   APP CONTENT
-══════════════════════════════════════════════ */
+/* APP CONTENT */
 .app-content{flex:1;overflow-y:auto;}
 .view{display:none;padding:2rem 1.5rem;max-width:1100px;margin:0 auto;}
 .view.active{display:block;}
 
-/* ══════════════════════════════════════════════
-   TYPOGRAPHY
-══════════════════════════════════════════════ */
-.view-title{
-  font-family:var(--mono);font-size:1.5rem;color:var(--cyan);
-  margin-bottom:.4rem;letter-spacing:-.01em;
-}
+/* TYPOGRAPHY */
+.view-title{font-family:var(--mono);font-size:1.5rem;color:var(--cyan);margin-bottom:.4rem;letter-spacing:-.01em;}
 .view-sub{font-size:.88rem;color:var(--text2);margin-bottom:2rem;}
 
-/* ══════════════════════════════════════════════
-   CARDS
-══════════════════════════════════════════════ */
-.card{
-  background:var(--bg2);border:1px solid var(--border);
-  border-radius:14px;padding:1.4rem;
-}
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.4rem;}
 .card:hover{border-color:var(--border2);}
-.card-title{
-  font-family:var(--mono);font-size:.92rem;color:var(--text);
-  margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem;
-}
+.card-title{font-family:var(--mono);font-size:.92rem;color:var(--text);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem;}
 .card p{font-size:.87rem;color:var(--text2);line-height:1.65;}
 
-/* ══════════════════════════════════════════════
-   HOME VIEW
-══════════════════════════════════════════════ */
+/* HOME */
 .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2rem;}
 @media(max-width:700px){.home-grid{grid-template-columns:1fr;}}
-.home-welcome{
-  grid-column:1/-1;
-  background:linear-gradient(135deg,var(--bg2) 0%, rgba(0,229,255,.04) 100%);
-  border:1px solid var(--border2);border-radius:16px;padding:1.8rem;
-}
-.home-welcome h2{
-  font-family:var(--mono);font-size:1.6rem;
-  color:var(--cyan);margin-bottom:.4rem;
-}
+.home-welcome{grid-column:1/-1;background:linear-gradient(135deg,var(--bg2) 0%, rgba(0,229,255,.04) 100%);border:1px solid var(--border2);border-radius:16px;padding:1.8rem;}
+.home-welcome h2{font-family:var(--mono);font-size:1.6rem;color:var(--cyan);margin-bottom:.4rem;}
 .home-welcome p{font-size:.9rem;color:var(--text2);max-width:560px;}
-
 .stat-row{display:flex;gap:1rem;margin-top:1.2rem;flex-wrap:wrap;}
-.stat-chip{
-  background:var(--bg3);border:1px solid var(--border2);
-  border-radius:10px;padding:.6rem 1rem;
-  display:flex;flex-direction:column;align-items:center;min-width:80px;
-}
+.stat-chip{background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:.6rem 1rem;display:flex;flex-direction:column;align-items:center;min-width:80px;}
 .stat-chip .n{font-family:var(--mono);font-size:1.4rem;font-weight:400;color:var(--cyan);}
 .stat-chip .l{font-size:.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:.15rem;}
 
-.topic-card{
-  background:var(--bg2);border:1px solid var(--border);
-  border-radius:14px;padding:1.4rem;cursor:pointer;
-  transition:all .2s;position:relative;overflow:hidden;
-}
-.topic-card::before{
-  content:'';position:absolute;inset:0;opacity:0;transition:opacity .2s;
-  background:linear-gradient(135deg,var(--cyan-dim),transparent);
-}
+.topic-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.4rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.topic-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .2s;background:linear-gradient(135deg,var(--cyan-dim),transparent);}
 .topic-card:hover{border-color:rgba(0,229,255,.3);transform:translateY(-2px);}
 .topic-card:hover::before{opacity:1;}
 .topic-icon{font-size:2rem;margin-bottom:.75rem;display:block;}
 .topic-name{font-family:var(--mono);font-size:.95rem;color:var(--text);margin-bottom:.35rem;}
 .topic-desc{font-size:.8rem;color:var(--text2);line-height:1.5;}
-.topic-meta{
-  display:flex;gap:.5rem;margin-top:.85rem;flex-wrap:wrap;
-}
-.tag{
-  font-size:.7rem;padding:.2rem .55rem;border-radius:5px;
-  font-family:var(--mono);font-weight:400;
-}
+.topic-meta{display:flex;gap:.5rem;margin-top:.85rem;flex-wrap:wrap;}
+.tag{font-size:.7rem;padding:.2rem .55rem;border-radius:5px;font-family:var(--mono);font-weight:400;}
 .tag-theory{background:rgba(0,230,118,.1);color:var(--green);border:1px solid rgba(0,230,118,.15);}
 .tag-game{background:rgba(0,229,255,.1);color:var(--cyan);border:1px solid rgba(0,229,255,.15);}
 .tag-hard{background:rgba(255,82,82,.1);color:var(--red);border:1px solid rgba(255,82,82,.15);}
 .tag-easy{background:rgba(255,179,0,.1);color:var(--amber);border:1px solid rgba(255,179,0,.15);}
+.tag-new{background:rgba(224,64,251,.1);color:var(--purple);border:1px solid rgba(224,64,251,.2);}
 
-/* ══════════════════════════════════════════════
-   TOPIC VIEW
-══════════════════════════════════════════════ */
+/* TOPIC VIEW */
 .topic-tabs{display:flex;gap:.3rem;margin-bottom:1.5rem;border-bottom:1px solid var(--border);padding-bottom:.75rem;}
-.topic-tab{
-  padding:.4rem 1rem;border-radius:8px;border:none;
-  background:none;color:var(--text2);cursor:pointer;
-  font-family:var(--sans);font-size:.85rem;font-weight:600;transition:all .18s;
-}
+.topic-tab{padding:.4rem 1rem;border-radius:8px;border:none;background:none;color:var(--text2);cursor:pointer;font-family:var(--sans);font-size:.85rem;font-weight:600;transition:all .18s;}
 .topic-tab:hover{color:var(--text);}
 .topic-tab.active{background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(0,229,255,.2);}
 .tab-content{display:none;}
 .tab-content.active{display:block;}
 
 /* Theory */
-.theory-block{
-  background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;
-  margin-bottom:1.2rem;
-}
-.theory-block h3{
-  font-family:var(--mono);font-size:.95rem;color:var(--cyan);
-  margin-bottom:.75rem;display:flex;align-items:center;gap:.4rem;
-}
+.theory-block{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.2rem;}
+.theory-block h3{font-family:var(--mono);font-size:.95rem;color:var(--cyan);margin-bottom:.75rem;display:flex;align-items:center;gap:.4rem;}
 .theory-block p,.theory-block li{font-size:.88rem;color:var(--text2);line-height:1.7;margin-bottom:.4rem;}
 .theory-block ul{padding-left:1.4rem;}
-.theory-block code{
-  font-family:var(--mono);background:var(--bg3);color:var(--amber);
-  padding:.1rem .4rem;border-radius:4px;font-size:.85em;
-}
+.theory-block code{font-family:var(--mono);background:var(--bg3);color:var(--amber);padding:.1rem .4rem;border-radius:4px;font-size:.85em;}
 .truth-table-wrap{overflow-x:auto;margin:.8rem 0;}
 .tt{border-collapse:collapse;font-family:var(--mono);font-size:.83rem;width:100%;}
 .tt th{background:var(--bg3);color:var(--cyan);padding:.45rem .7rem;border:1px solid var(--border2);text-align:center;letter-spacing:.05em;}
@@ -262,270 +139,140 @@ body::after{
 .tt td.T{color:var(--green);}
 .tt td.F{color:var(--red);}
 .tt tr:nth-child(even) td{background:rgba(255,255,255,.02);}
-.highlight-box{
-  border-left:3px solid var(--cyan);background:var(--cyan-dim);
-  border-radius:0 8px 8px 0;padding:.85rem 1rem;margin:.8rem 0;
-  font-size:.87rem;color:var(--text);line-height:1.6;
-}
+.highlight-box{border-left:3px solid var(--cyan);background:var(--cyan-dim);border-radius:0 8px 8px 0;padding:.85rem 1rem;margin:.8rem 0;font-size:.87rem;color:var(--text);line-height:1.6;}
 .highlight-box.green{border-color:var(--green);background:rgba(0,230,118,.05);}
 .highlight-box.amber{border-color:var(--amber);background:rgba(255,179,0,.05);}
+.highlight-box.purple{border-color:var(--purple);background:rgba(224,64,251,.05);}
 
-/* ══════════════════════════════════════════════
-   GAME AREA
-══════════════════════════════════════════════ */
-.game-header{
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:.8rem;margin-bottom:1.5rem;
-}
-.game-title-block{}
+/* Flowchart diagram styles */
+.flow-diagram{background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:1.2rem;margin:.8rem 0;display:flex;flex-direction:column;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.82rem;}
+.flow-node{padding:.5rem 1.2rem;border-radius:6px;background:var(--bg2);border:1px solid var(--border2);color:var(--text);min-width:180px;text-align:center;}
+.flow-node.start-end{border-radius:20px;border-color:var(--cyan);color:var(--cyan);}
+.flow-node.decision{transform:rotate(0);background:var(--bg2);border:1px solid var(--amber);color:var(--amber);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);padding:1rem 1.5rem;min-width:160px;min-height:70px;display:flex;align-items:center;justify-content:center;}
+.flow-arrow{color:var(--text3);font-size:.9rem;}
+.flow-row{display:flex;align-items:center;gap:1.5rem;}
+
+/* GAME AREA */
+.game-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;margin-bottom:1.5rem;}
 .game-title{font-family:var(--mono);font-size:1.1rem;color:var(--text);}
 .game-subtitle{font-size:.82rem;color:var(--text2);margin-top:.2rem;}
 .game-hud{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;}
-.hud-item{
-  font-family:var(--mono);font-size:.82rem;
-  background:var(--bg3);border:1px solid var(--border);
-  border-radius:8px;padding:.35rem .75rem;
-  display:flex;align-items:center;gap:.4rem;
-}
+.hud-item{font-family:var(--mono);font-size:.82rem;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.35rem .75rem;display:flex;align-items:center;gap:.4rem;}
 .hud-item .val{font-size:1rem;color:var(--cyan);}
 .hud-item.timer .val{color:var(--amber);}
 .hud-item.score .val{color:var(--green);}
-.hud-item.streak .val{color:var(--red);}
-
-.progress-track{
-  height:4px;background:var(--bg3);border-radius:2px;
-  overflow:hidden;margin-bottom:1.5rem;
-}
-.progress-fill{
-  height:100%;background:var(--cyan);border-radius:2px;
-  transition:width .4s ease;box-shadow:0 0 8px rgba(0,229,255,.4);
-}
-
-.question-card{
-  background:var(--bg2);border:1px solid var(--border2);
-  border-radius:16px;padding:1.8rem;margin-bottom:1.2rem;
-  position:relative;overflow:hidden;
-}
-.question-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--cyan),transparent);
-}
-.q-badge{
-  font-family:var(--mono);font-size:.7rem;color:var(--cyan);
-  background:var(--cyan-dim);border:1px solid rgba(0,229,255,.2);
-  border-radius:5px;padding:.18rem .55rem;display:inline-block;margin-bottom:.7rem;
-}
+.progress-track{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-bottom:1.5rem;}
+.progress-fill{height:100%;background:var(--cyan);border-radius:2px;transition:width .4s ease;box-shadow:0 0 8px rgba(0,229,255,.4);}
+.question-card{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:1.8rem;margin-bottom:1.2rem;position:relative;overflow:hidden;}
+.question-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),transparent);}
+.q-badge{font-family:var(--mono);font-size:.7rem;color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(0,229,255,.2);border-radius:5px;padding:.18rem .55rem;display:inline-block;margin-bottom:.7rem;}
 .q-text{font-size:1rem;font-weight:500;color:var(--text);line-height:1.55;margin-bottom:.5rem;}
-.q-expr{
-  font-family:var(--mono);font-size:1.3rem;color:var(--amber);
-  display:block;text-align:center;margin:.9rem 0;
-  text-shadow:0 0 20px rgba(255,179,0,.3);letter-spacing:.03em;
-}
-
+.q-expr{font-family:var(--mono);font-size:1.3rem;color:var(--amber);display:block;text-align:center;margin:.9rem 0;text-shadow:0 0 20px rgba(255,179,0,.3);letter-spacing:.03em;}
 .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.5rem;}
 @media(max-width:500px){.options-grid{grid-template-columns:1fr;}}
-.opt{
-  padding:.72rem 1rem;border-radius:10px;
-  border:1.5px solid var(--border2);background:var(--bg3);
-  color:var(--text);cursor:pointer;font-size:.88rem;font-weight:500;
-  font-family:var(--sans);transition:all .18s;text-align:left;
-}
-.opt:hover:not(:disabled){
-  border-color:var(--cyan);background:var(--cyan-dim);
-  box-shadow:0 0 0 1px rgba(0,229,255,.15);
-}
-.opt.correct{
-  border-color:var(--green)!important;background:rgba(0,230,118,.1)!important;
-  color:var(--green)!important;
-}
-.opt.wrong{
-  border-color:var(--red)!important;background:rgba(255,82,82,.1)!important;
-  color:var(--red)!important;
-}
+.opt{padding:.72rem 1rem;border-radius:10px;border:1.5px solid var(--border2);background:var(--bg3);color:var(--text);cursor:pointer;font-size:.88rem;font-weight:500;font-family:var(--sans);transition:all .18s;text-align:left;}
+.opt:hover:not(:disabled){border-color:var(--cyan);background:var(--cyan-dim);box-shadow:0 0 0 1px rgba(0,229,255,.15);}
+.opt.correct{border-color:var(--green)!important;background:rgba(0,230,118,.1)!important;color:var(--green)!important;}
+.opt.wrong{border-color:var(--red)!important;background:rgba(255,82,82,.1)!important;color:var(--red)!important;}
 .opt:disabled{cursor:default;}
-
-.q-feedback{
-  padding:.7rem 1rem;border-radius:8px;margin-top:.8rem;
-  font-size:.85rem;font-weight:600;display:none;line-height:1.55;
-}
+.q-feedback{padding:.7rem 1rem;border-radius:8px;margin-top:.8rem;font-size:.85rem;font-weight:600;display:none;line-height:1.55;}
 .q-feedback.show{display:block;}
 .q-feedback.ok{background:rgba(0,230,118,.08);color:var(--green);border:1px solid rgba(0,230,118,.15);}
 .q-feedback.ko{background:rgba(255,82,82,.08);color:var(--red);border:1px solid rgba(255,82,82,.15);}
-
-.next-btn{
-  display:none;margin-top:1rem;padding:.6rem 1.5rem;
-  background:var(--cyan);color:#000;border:none;border-radius:9px;
-  cursor:pointer;font-weight:700;font-size:.88rem;font-family:var(--sans);
-  transition:all .18s;
-}
+.next-btn{display:none;margin-top:1rem;padding:.6rem 1.5rem;background:var(--cyan);color:#000;border:none;border-radius:9px;cursor:pointer;font-weight:700;font-size:.88rem;font-family:var(--sans);transition:all .18s;}
 .next-btn.show{display:inline-flex;align-items:center;gap:.4rem;}
 .next-btn:hover{background:var(--cyan2);box-shadow:0 0 16px rgba(0,229,255,.3);}
 
 /* Score screen */
 .score-screen{text-align:center;padding:2rem 1rem;}
-.score-ring{
-  width:140px;height:140px;border-radius:50%;margin:0 auto 1.5rem;
-  border:3px solid;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  box-shadow:0 0 40px rgba(0,229,255,.1);
-}
+.score-ring{width:140px;height:140px;border-radius:50%;margin:0 auto 1.5rem;border:3px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(0,229,255,.1);}
 .score-pct{font-family:var(--mono);font-size:2.4rem;}
 .score-msg{font-size:.85rem;color:var(--text2);margin:.4rem 0 1.5rem;}
-.score-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:.8rem;max-width:380px;margin:0 auto 1.5rem;
-}
-.sc-stat{
-  background:var(--bg2);border:1px solid var(--border);
-  border-radius:10px;padding:.8rem;text-align:center;
-}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;max-width:380px;margin:0 auto 1.5rem;}
+.sc-stat{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.8rem;text-align:center;}
 .sc-stat .n{font-family:var(--mono);font-size:1.5rem;}
 .sc-stat .l{font-size:.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:.1rem;}
-.improve-box{
-  background:rgba(255,179,0,.05);border:1px solid rgba(255,179,0,.2);
-  border-radius:10px;padding:1rem 1.2rem;text-align:left;
-  max-width:500px;margin:0 auto 1.5rem;font-size:.85rem;color:var(--text2);line-height:1.65;
-}
+.improve-box{background:rgba(255,179,0,.05);border:1px solid rgba(255,179,0,.2);border-radius:10px;padding:1rem 1.2rem;text-align:left;max-width:500px;margin:0 auto 1.5rem;font-size:.85rem;color:var(--text2);line-height:1.65;}
 .improve-box strong{color:var(--amber);display:block;margin-bottom:.35rem;font-family:var(--mono);}
 
-/* ══════════════════════════════════════════════
-   RANKING VIEW
-══════════════════════════════════════════════ */
-.rank-header{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:1.5rem;flex-wrap:wrap;gap:.8rem;
-}
+/* RANKING VIEW */
+.rank-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.8rem;}
 .rank-table-wrap{overflow-x:auto;}
 .rank-table{width:100%;border-collapse:collapse;font-size:.87rem;}
-.rank-table th{
-  background:var(--bg3);color:var(--text2);
-  font-family:var(--mono);font-size:.75rem;padding:.55rem .9rem;
-  border-bottom:1px solid var(--border2);text-align:left;
-  letter-spacing:.07em;text-transform:uppercase;
-}
-.rank-table td{
-  padding:.65rem .9rem;border-bottom:1px solid var(--border);
-  vertical-align:middle;
-}
+.rank-table th{background:var(--bg3);color:var(--text2);font-family:var(--mono);font-size:.75rem;padding:.55rem .9rem;border-bottom:1px solid var(--border2);text-align:left;letter-spacing:.07em;text-transform:uppercase;}
+.rank-table td{padding:.65rem .9rem;border-bottom:1px solid var(--border);vertical-align:middle;}
 .rank-table tr:hover td{background:rgba(0,229,255,.02);}
 .rank-num{font-family:var(--mono);font-size:.82rem;color:var(--text3);}
 .rank-num.top1{color:#ffd700;font-size:1rem;}
 .rank-num.top2{color:#c0c0c0;font-size:.95rem;}
 .rank-num.top3{color:#cd7f32;font-size:.9rem;}
 .rank-name{font-weight:600;display:flex;align-items:center;gap:.6rem;}
-.rank-avatar{
-  width:30px;height:30px;border-radius:50%;
-  background:linear-gradient(135deg,var(--cyan),var(--purple));
-  display:flex;align-items:center;justify-content:center;
-  font-size:.75rem;font-weight:700;color:#000;flex-shrink:0;
-}
+.rank-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#000;flex-shrink:0;}
 .rank-score{font-family:var(--mono);font-size:.95rem;color:var(--cyan);}
-.rank-level{
-  font-family:var(--mono);font-size:.75rem;padding:.18rem .55rem;
-  border-radius:5px;
-}
+.rank-level{font-family:var(--mono);font-size:.75rem;padding:.18rem .55rem;border-radius:5px;}
 .rank-date{font-size:.78rem;color:var(--text3);}
 .rank-improve{font-size:.75rem;color:var(--amber);max-width:200px;line-height:1.4;}
 .current-row td{background:rgba(0,229,255,.04)!important;border-left:2px solid var(--cyan);}
+.rank-sync-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--green);font-family:var(--mono);padding:.2rem .6rem;background:rgba(0,230,118,.07);border:1px solid rgba(0,230,118,.15);border-radius:6px;}
 
-/* ══════════════════════════════════════════════
-   PROGRESS VIEW
-══════════════════════════════════════════════ */
+/* PROGRESS VIEW */
 .progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:2rem;}
-.prog-card{
-  background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.2rem;
-}
-.prog-topic{font-family:var(--mono);font-size:.85rem;color:var(--text);margin-bottom:.85rem;
-  display:flex;align-items:center;gap:.4rem;}
+.prog-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.2rem;}
+.prog-topic{font-family:var(--mono);font-size:.85rem;color:var(--text);margin-bottom:.85rem;display:flex;align-items:center;gap:.4rem;}
 .prog-bar-wrap{height:6px;background:var(--bg3);border-radius:3px;margin-bottom:.6rem;}
 .prog-bar{height:100%;border-radius:3px;background:var(--cyan);transition:width .6s ease;}
 .prog-meta{display:flex;justify-content:space-between;font-size:.76rem;color:var(--text3);font-family:var(--mono);}
-
 .history-table{width:100%;border-collapse:collapse;font-size:.84rem;}
-.history-table th{font-family:var(--mono);font-size:.73rem;padding:.45rem .75rem;text-align:left;
-  color:var(--text3);border-bottom:1px solid var(--border);letter-spacing:.06em;text-transform:uppercase;}
+.history-table th{font-family:var(--mono);font-size:.73rem;padding:.45rem .75rem;text-align:left;color:var(--text3);border-bottom:1px solid var(--border);letter-spacing:.06em;text-transform:uppercase;}
 .history-table td{padding:.55rem .75rem;border-bottom:1px solid var(--border);color:var(--text2);}
 .history-table tr:hover td{background:rgba(255,255,255,.01);}
 
-/* ══════════════════════════════════════════════
-   BUTTONS & MISC
-══════════════════════════════════════════════ */
-.btn{
-  display:inline-flex;align-items:center;gap:.35rem;
-  padding:.45rem 1.05rem;border-radius:8px;border:1px solid transparent;
-  cursor:pointer;font-weight:600;font-size:.83rem;font-family:var(--sans);transition:all .18s;
-}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem 1.05rem;border-radius:8px;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:.83rem;font-family:var(--sans);transition:all .18s;}
 .btn-cyan{background:var(--cyan);color:#000;border-color:var(--cyan);}
 .btn-cyan:hover{background:var(--cyan2);box-shadow:0 0 12px rgba(0,229,255,.25);}
 .btn-ghost{background:none;border-color:var(--border2);color:var(--text2);}
 .btn-ghost:hover{border-color:var(--cyan);color:var(--text);}
 .btn-sm{padding:.3rem .75rem;font-size:.78rem;}
-
-.empty-state{
-  text-align:center;padding:3rem 1rem;
-  font-family:var(--mono);color:var(--text3);font-size:.85rem;
-}
+.empty-state{text-align:center;padding:3rem 1rem;font-family:var(--mono);color:var(--text3);font-size:.85rem;}
 .empty-state .big{font-size:2.5rem;display:block;margin-bottom:.5rem;opacity:.4;}
 
-/* ══════════════════════════════════════════════
-   QUIZ SETUP
-══════════════════════════════════════════════ */
+/* QUIZ SETUP */
 .qty-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem;}
-.qty-opt{
-  width:58px;height:58px;border-radius:10px;
-  border:2px solid var(--border2);background:var(--bg2);
-  color:var(--text2);font-family:var(--mono);font-size:1rem;
-  cursor:pointer;transition:all .18s;
-}
+.qty-opt{width:58px;height:58px;border-radius:10px;border:2px solid var(--border2);background:var(--bg2);color:var(--text2);font-family:var(--mono);font-size:1rem;cursor:pointer;transition:all .18s;}
 .qty-opt:hover{border-color:var(--cyan);}
 .qty-opt.sel{border-color:var(--cyan);background:var(--cyan-dim);color:var(--cyan);}
 
-/* toast */
-.toast{
-  position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;
-  background:var(--bg2);border:1px solid var(--border2);
-  border-radius:10px;padding:.65rem 1.1rem;
-  font-size:.83rem;font-weight:600;
-  box-shadow:0 4px 20px rgba(0,0,0,.4);
-  animation:toastIn .25s ease;
-}
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:.65rem 1.1rem;font-size:.83rem;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.4);animation:toastIn .25s ease;}
 @keyframes toastIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
 .toast.ok{border-color:rgba(0,230,118,.3);color:var(--green);}
 .toast.err{border-color:rgba(255,82,82,.3);color:var(--red);}
+.toast.info{border-color:rgba(0,229,255,.3);color:var(--cyan);}
 
-/* responsive */
-@media(max-width:600px){
-  .view{padding:1.2rem 1rem;}
-  .home-grid{grid-template-columns:1fr;}
-  .score-grid{grid-template-columns:repeat(3,1fr);}
-}
+@media(max-width:600px){.view{padding:1.2rem 1rem;}.home-grid{grid-template-columns:1fr;}.score-grid{grid-template-columns:repeat(3,1fr);}}
 </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════
-     LANDING
-══════════════════════════════ -->
+<!-- LANDING -->
 <div class="screen active" id="screen-landing">
   <div class="landing-logo">Edu<span>/</span>Rank</div>
   <div class="landing-tagline">Aprendé · Jugá · Competí</div>
-
   <div class="name-form">
     <h2>¿Cómo te llamás?</h2>
     <input class="name-input" id="name-input" type="text" placeholder="Tu nombre..." maxlength="30" autocomplete="off">
     <button class="btn-enter" onclick="enterApp()">Entrar al sistema →</button>
+    <div class="global-badge" style="margin-top:.75rem;">🌐 Ranking global compartido entre todos los usuarios</div>
   </div>
-
   <div class="landing-deco">
-    <div class="deco-stat"><strong id="deco-users">—</strong> jugadores</div>
-    <div class="deco-stat"><strong>4</strong> temas</div>
-    <div class="deco-stat"><strong>6</strong> mini-juegos</div>
+    <div class="deco-stat"><strong id="deco-users">—</strong> jugadores globales</div>
+    <div class="deco-stat"><strong>5</strong> temas</div>
+    <div class="deco-stat"><strong>9</strong> mini-juegos</div>
   </div>
 </div>
 
-<!-- ══════════════════════════════
-     APP
-══════════════════════════════ -->
+<!-- APP -->
 <div class="screen" id="screen-app">
   <header class="app-header">
     <div class="app-logo">Edu<span>/</span>Rank</div>
@@ -551,7 +298,7 @@ body::after{
       <div class="home-grid">
         <div class="home-welcome">
           <h2 id="welcome-msg">Bienvenido/a</h2>
-          <p>Seleccioná un tema, aprendé la teoría y jugá para ganar puntos. Tu posición se actualiza automáticamente en el ranking global.</p>
+          <p>Seleccioná un tema, aprendé la teoría y jugá para ganar puntos. Tu posición se actualiza automáticamente en el <strong style="color:var(--cyan);">ranking global compartido</strong>.</p>
           <div class="stat-row">
             <div class="stat-chip"><span class="n" id="home-xp">0</span><span class="l">XP Total</span></div>
             <div class="stat-chip"><span class="n" id="home-games">0</span><span class="l">Juegos</span></div>
@@ -560,54 +307,44 @@ body::after{
           </div>
         </div>
 
-        <!-- Topic cards -->
         <div class="topic-card" onclick="openTopic('logica')">
           <span class="topic-icon">🧠</span>
           <div class="topic-name">Lógica Proposicional</div>
           <div class="topic-desc">Proposiciones, conectivos, tablas de verdad, De Morgan y equivalencias lógicas.</div>
-          <div class="topic-meta">
-            <span class="tag tag-theory">Teoría</span>
-            <span class="tag tag-game">Juego</span>
-            <span class="tag tag-hard">Avanzado</span>
-          </div>
+          <div class="topic-meta"><span class="tag tag-theory">Teoría</span><span class="tag tag-game">Juego</span><span class="tag tag-hard">Avanzado</span></div>
+        </div>
+
+        <div class="topic-card" onclick="openTopic('algoritmia')">
+          <span class="topic-icon">📐</span>
+          <div class="topic-name">Conceptos de Algoritmia</div>
+          <div class="topic-desc">Estructuras de control, diagramas de flujo, variables, tipos de datos y paradigmas.</div>
+          <div class="topic-meta"><span class="tag tag-theory">Teoría</span><span class="tag tag-game">Juego</span><span class="tag tag-new">Nuevo Tr4</span></div>
         </div>
 
         <div class="topic-card" onclick="openTopic('algoritmos')">
           <span class="topic-icon">⚙️</span>
           <div class="topic-name">Algoritmos y Versiones</div>
           <div class="topic-desc">Refinamiento sucesivo, acciones primitivas, estructuras de control y diagramas de flujo.</div>
-          <div class="topic-meta">
-            <span class="tag tag-theory">Teoría</span>
-            <span class="tag tag-game">Juego</span>
-            <span class="tag tag-easy">Intermedio</span>
-          </div>
+          <div class="topic-meta"><span class="tag tag-theory">Teoría</span><span class="tag tag-game">Juego</span><span class="tag tag-easy">Intermedio</span></div>
         </div>
 
         <div class="topic-card" onclick="openTopic('hardware')">
           <span class="topic-icon">💻</span>
           <div class="topic-name">Hardware y Software</div>
           <div class="topic-desc">Unidades de medida, periféricos, memoria, puertos, sistemas operativos.</div>
-          <div class="topic-meta">
-            <span class="tag tag-theory">Teoría</span>
-            <span class="tag tag-game">Juego</span>
-            <span class="tag tag-easy">Inicial</span>
-          </div>
+          <div class="topic-meta"><span class="tag tag-theory">Teoría</span><span class="tag tag-game">Juego</span><span class="tag tag-easy">Inicial</span></div>
         </div>
 
         <div class="topic-card" onclick="openTopic('resolucion')">
           <span class="topic-icon">🔍</span>
           <div class="topic-name">Resolución de Problemas</div>
           <div class="topic-desc">Pensamiento computacional, patrones, descomposición y solución algorítmica.</div>
-          <div class="topic-meta">
-            <span class="tag tag-theory">Teoría</span>
-            <span class="tag tag-game">Juego</span>
-            <span class="tag tag-easy">Inicial</span>
-          </div>
+          <div class="topic-meta"><span class="tag tag-theory">Teoría</span><span class="tag tag-game">Juego</span><span class="tag tag-easy">Inicial</span></div>
         </div>
       </div>
     </div>
 
-    <!-- TOPICS VIEW (dynamic) -->
+    <!-- TOPICS VIEW -->
     <div class="view" id="view-topics">
       <div id="topic-content"></div>
     </div>
@@ -617,17 +354,17 @@ body::after{
       <div class="rank-header">
         <div>
           <div class="view-title glow-cyan">🏆 Ranking Global</div>
-          <div class="view-sub">Ordenado por XP total acumulado</div>
+          <div class="view-sub">Compartido entre todos los usuarios — actualizado en tiempo real</div>
         </div>
-        <button class="btn btn-ghost btn-sm" onclick="refreshRanking()">↺ Actualizar</button>
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+          <span class="rank-sync-badge" id="rank-sync-status">🌐 Global</span>
+          <button class="btn btn-ghost btn-sm" onclick="refreshRanking()">↺ Actualizar</button>
+        </div>
       </div>
       <div class="rank-table-wrap">
         <table class="rank-table">
           <thead>
-            <tr>
-              <th>#</th><th>Jugador</th><th>XP</th><th>Nivel</th>
-              <th>Precisión</th><th>Última actividad</th><th>Mejorar</th>
-            </tr>
+            <tr><th>#</th><th>Jugador</th><th>XP</th><th>Nivel</th><th>Precisión</th><th>Partidas</th><th>Última actividad</th></tr>
           </thead>
           <tbody id="rank-tbody"></tbody>
         </table>
@@ -650,76 +387,95 @@ body::after{
       </div>
     </div>
 
-  </div><!-- /app-content -->
-</div><!-- /screen-app -->
+  </div>
+</div>
 
 <script>
 // ════════════════════════════════════════════════════════════
-// STATE & PERSISTENCE
+// PERSISTENCE — LOCAL (per-user session) + SHARED (global ranking)
 // ════════════════════════════════════════════════════════════
-const DB_KEY = 'edurank_db_v2';
+const LOCAL_KEY  = 'edurank_local_v3';
+const SHARED_KEY = 'global_leaderboard';   // stored via window.storage (shared=true)
 
-function loadDB() {
-  try { return JSON.parse(localStorage.getItem(DB_KEY)) || { users: [], games: [] }; }
+function loadLocal() {
+  try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || { users: [], games: [] }; }
   catch { return { users: [], games: [] }; }
 }
-function saveDB(db) { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+function saveLocal(db) { localStorage.setItem(LOCAL_KEY, JSON.stringify(db)); }
 
-let db = loadDB();
+let db = loadLocal();
 let currentUser = null;
 
+// ── Shared storage helpers ──────────────────────────────────
+async function loadSharedRanking() {
+  if (!window.storage) return [];
+  try {
+    const res = await window.storage.get(SHARED_KEY, true);
+    return res ? JSON.parse(res.value) : [];
+  } catch { return []; }
+}
+
+async function saveSharedRanking(entries) {
+  if (!window.storage) return;
+  try { await window.storage.set(SHARED_KEY, JSON.stringify(entries), true); } catch {}
+}
+
+async function upsertGlobalEntry(user) {
+  const entries = await loadSharedRanking();
+  const idx = entries.findIndex(e => e.id === user.id);
+  const entry = {
+    id: user.id, name: user.name, xp: user.xp,
+    games_played: user.games_played,
+    total_correct: user.total_correct,
+    total_questions: user.total_questions,
+    weak_topics: user.weak_topics,
+    last_active: user.last_active
+  };
+  if (idx >= 0) entries[idx] = entry; else entries.push(entry);
+  await saveSharedRanking(entries);
+  return entries;
+}
+
+// ── User management ─────────────────────────────────────────
 function getOrCreateUser(name) {
   let u = db.users.find(u => u.name.toLowerCase() === name.toLowerCase());
   if (!u) {
     u = {
       id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2),
-      name: name.trim(),
-      xp: 0,
-      games_played: 0,
-      total_correct: 0,
-      total_questions: 0,
-      topic_progress: {},
-      weak_topics: [],
+      name: name.trim(), xp: 0, games_played: 0,
+      total_correct: 0, total_questions: 0,
+      topic_progress: {}, weak_topics: [],
       last_active: new Date().toISOString()
     };
     db.users.push(u);
-    saveDB(db);
+    saveLocal(db);
   }
   return u;
 }
 
-function saveGameResult(topicId, score, correct, total, durationSec) {
+async function saveGameResult(topicId, score, correct, total, durationSec) {
   if (!currentUser) return;
-  const xpEarned = Math.round(score);
-  currentUser.xp += xpEarned;
+  currentUser.xp += score;
   currentUser.games_played++;
   currentUser.total_correct += correct;
   currentUser.total_questions += total;
   currentUser.last_active = new Date().toISOString();
-  // Topic progress
-  if (!currentUser.topic_progress[topicId]) currentUser.topic_progress[topicId] = { games:0,correct:0,total:0 };
-  currentUser.topic_progress[topicId].games++;
-  currentUser.topic_progress[topicId].correct += correct;
-  currentUser.topic_progress[topicId].total += total;
-  // Weak topics
+  if (!currentUser.topic_progress[topicId])
+    currentUser.topic_progress[topicId] = { games:0,correct:0,total:0,total_correct:0 };
+  const tp = currentUser.topic_progress[topicId];
+  tp.games++; tp.correct += correct; tp.total += total; tp.total_correct = (tp.total_correct||0) + correct;
   computeWeakTopics();
-  // Game log
-  db.games.push({
-    id: 'g_' + Date.now(),
-    user_id: currentUser.id,
-    topic: topicId,
-    score: xpEarned,
-    correct, total, duration: durationSec,
-    date: new Date().toISOString()
-  });
-  saveDB(db);
+  db.games.push({ id:'g_'+Date.now(), user_id:currentUser.id, topic:topicId, score, correct, total, duration:durationSec, date:new Date().toISOString() });
+  saveLocal(db);
+  // Sync to global shared ranking
+  await upsertGlobalEntry(currentUser);
   updateHeaderUI();
 }
 
 function computeWeakTopics() {
   if (!currentUser) return;
   const weak = [];
-  const topicNames = { logica:'Lógica', algoritmos:'Algoritmos', hardware:'Hardware', resolucion:'Resolución' };
+  const topicNames = { logica:'Lógica', algoritmia:'Algoritmia', algoritmos:'Algoritmos', hardware:'Hardware', resolucion:'Resolución' };
   Object.entries(currentUser.topic_progress).forEach(([tid, d]) => {
     const pct = d.total > 0 ? d.correct / d.total : 0;
     if (pct < 0.6 && d.games >= 1) weak.push(topicNames[tid] || tid);
@@ -727,9 +483,11 @@ function computeWeakTopics() {
   currentUser.weak_topics = weak;
 }
 
-function getUserRank() {
-  const sorted = [...db.users].sort((a,b) => b.xp - a.xp);
-  return sorted.findIndex(u => u.id === currentUser?.id) + 1;
+async function getUserRank() {
+  const entries = await loadSharedRanking();
+  const sorted = [...entries].sort((a,b) => b.xp - a.xp);
+  const idx = sorted.findIndex(e => e.id === currentUser?.id);
+  return idx >= 0 ? idx + 1 : sorted.length + 1;
 }
 
 function getLevel(xp) {
@@ -739,7 +497,6 @@ function getLevel(xp) {
   if (xp >= 200)  return { n:'Intermedio', color:'#ffb300' };
   return { n:'Novato', color:'#8b9ab0' };
 }
-
 function accuracyPct(u) {
   return u.total_questions > 0 ? Math.round(u.total_correct / u.total_questions * 100) : 0;
 }
@@ -751,6 +508,7 @@ function enterApp() {
   const name = document.getElementById('name-input').value.trim();
   if (!name) { showToast('Ingresá tu nombre primero', 'err'); return; }
   currentUser = getOrCreateUser(name);
+  upsertGlobalEntry(currentUser); // register in global on login
   document.getElementById('screen-landing').classList.remove('active');
   document.getElementById('screen-app').classList.add('active');
   updateHeaderUI();
@@ -758,13 +516,12 @@ function enterApp() {
   updateDecoStats();
 }
 
-function updateDecoStats() {
-  document.getElementById('deco-users').textContent = db.users.length;
+async function updateDecoStats() {
+  const entries = await loadSharedRanking();
+  document.getElementById('deco-users').textContent = Math.max(entries.length, db.users.length);
 }
 
-document.getElementById('name-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') enterApp();
-});
+document.getElementById('name-input').addEventListener('keydown', e => { if (e.key === 'Enter') enterApp(); });
 
 function showView(id, btn) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -778,31 +535,44 @@ function showView(id, btn) {
 
 function updateHeaderUI() {
   if (!currentUser) return;
-  const initials = currentUser.name.slice(0,2).toUpperCase();
-  document.getElementById('user-avatar').textContent = initials;
+  document.getElementById('user-avatar').textContent = currentUser.name.slice(0,2).toUpperCase();
   document.getElementById('user-name-display').textContent = currentUser.name;
   document.getElementById('user-xp-display').textContent = currentUser.xp + ' XP';
 }
 
-function refreshHome() {
+async function refreshHome() {
   if (!currentUser) return;
   document.getElementById('welcome-msg').textContent = `Hola, ${currentUser.name} 👋`;
   document.getElementById('home-xp').textContent = currentUser.xp;
   document.getElementById('home-games').textContent = currentUser.games_played;
-  document.getElementById('home-rank').textContent = '#' + getUserRank();
   document.getElementById('home-streak').textContent = accuracyPct(currentUser) + '%';
+  const rank = await getUserRank();
+  document.getElementById('home-rank').textContent = '#' + rank;
 }
 
 // ════════════════════════════════════════════════════════════
-// RANKING
+// RANKING — reads from shared global storage
 // ════════════════════════════════════════════════════════════
-function refreshRanking() {
-  const sorted = [...db.users].sort((a,b) => b.xp - a.xp);
+async function refreshRanking() {
+  const statusEl = document.getElementById('rank-sync-status');
+  statusEl.textContent = '⏳ Cargando...';
+  statusEl.style.color = 'var(--text3)';
+
+  let entries = await loadSharedRanking();
+
+  // Merge local users not yet in shared (offline fallback)
+  const localIds = new Set(entries.map(e => e.id));
+  db.users.forEach(u => {
+    if (!localIds.has(u.id)) entries.push({ id:u.id, name:u.name, xp:u.xp, games_played:u.games_played, total_correct:u.total_correct, total_questions:u.total_questions, weak_topics:u.weak_topics, last_active:u.last_active });
+  });
+
+  const sorted = [...entries].sort((a,b) => b.xp - a.xp);
   const medals = ['🥇','🥈','🥉'];
   const tbody = document.getElementById('rank-tbody');
 
   if (sorted.length === 0) {
     tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text3);padding:2rem;">Nadie ha jugado aún. ¡Sé el primero!</td></tr>`;
+    statusEl.textContent = '🌐 Global'; statusEl.style.color = 'var(--green)';
     return;
   }
 
@@ -814,7 +584,6 @@ function refreshRanking() {
     const acc = accuracyPct(u);
     const isCurrent = currentUser && u.id === currentUser.id;
     const date = new Date(u.last_active).toLocaleDateString('es-AR', {day:'2-digit',month:'2-digit'});
-    const improve = u.weak_topics.length > 0 ? u.weak_topics.join(', ') : '—';
     return `<tr class="${isCurrent ? 'current-row' : ''}">
       <td class="rank-num ${rankClass}">${rankDisplay}</td>
       <td><div class="rank-name">
@@ -824,10 +593,13 @@ function refreshRanking() {
       <td class="rank-score">${u.xp}</td>
       <td><span class="rank-level" style="background:${lv.color}18;color:${lv.color};border:1px solid ${lv.color}30;">${lv.n}</span></td>
       <td style="font-family:var(--mono);font-size:.83rem;color:${acc>=70?'var(--green)':acc>=40?'var(--amber)':'var(--red)'};">${acc}%</td>
+      <td style="font-family:var(--mono);font-size:.82rem;color:var(--text3);">${u.games_played||0}</td>
       <td class="rank-date">${date}</td>
-      <td class="rank-improve">${improve}</td>
     </tr>`;
   }).join('');
+
+  statusEl.textContent = `🌐 Global · ${sorted.length} jugadores`;
+  statusEl.style.color = 'var(--green)';
 }
 
 // ════════════════════════════════════════════════════════════
@@ -835,9 +607,9 @@ function refreshRanking() {
 // ════════════════════════════════════════════════════════════
 function refreshProgress() {
   if (!currentUser) return;
-  const topicNames = { logica:'🧠 Lógica', algoritmos:'⚙️ Algoritmos', hardware:'💻 Hardware', resolucion:'🔍 Resolución' };
+  const topicNames = { logica:'🧠 Lógica', algoritmia:'📐 Algoritmia', algoritmos:'⚙️ Algoritmos', hardware:'💻 Hardware', resolucion:'🔍 Resolución' };
   const cards = document.getElementById('progress-cards');
-  const all = ['logica','algoritmos','hardware','resolucion'];
+  const all = ['logica','algoritmia','algoritmos','hardware','resolucion'];
   cards.innerHTML = all.map(tid => {
     const d = currentUser.topic_progress[tid];
     const pct = d && d.total > 0 ? Math.round(d.correct/d.total*100) : 0;
@@ -849,19 +621,19 @@ function refreshProgress() {
     </div>`;
   }).join('');
 
-  // history
   const userGames = db.games.filter(g => g.user_id === currentUser.id).slice(-20).reverse();
   const tbody = document.getElementById('history-tbody');
   if (userGames.length === 0) {
     tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:1.5rem;">Sin partidas aún.</td></tr>`;
     return;
   }
+  const topicLabel = {logica:'🧠 Lógica',algoritmia:'📐 Algoritmia',algoritmos:'⚙️ Algoritmos',hardware:'💻 Hardware',resolucion:'🔍 Resolución'};
   tbody.innerHTML = userGames.map(g => {
     const pct = g.total > 0 ? Math.round(g.correct/g.total*100) : 0;
     const col = pct>=70?'var(--green)':pct>=40?'var(--amber)':'var(--red)';
     const date = new Date(g.date).toLocaleDateString('es-AR');
     return `<tr>
-      <td>${{logica:'🧠 Lógica',algoritmos:'⚙️ Algoritmos',hardware:'💻 Hardware',resolucion:'🔍 Resolución'}[g.topic]||g.topic}</td>
+      <td>${topicLabel[g.topic]||g.topic}</td>
       <td style="font-family:var(--mono);color:var(--cyan);">+${g.score} XP</td>
       <td style="font-family:var(--mono);color:${col};">${g.correct}/${g.total} (${pct}%)</td>
       <td style="font-family:var(--mono);color:var(--text3);">${g.duration}s</td>
@@ -869,7 +641,6 @@ function refreshProgress() {
     </tr>`;
   }).join('');
 
-  // weak topic notice
   const sub = document.getElementById('progress-sub');
   if (currentUser.weak_topics.length > 0) {
     sub.innerHTML = `Tu análisis: <span style="color:var(--amber);">reforzá → ${currentUser.weak_topics.join(', ')}</span>`;
@@ -879,197 +650,153 @@ function refreshProgress() {
 }
 
 // ════════════════════════════════════════════════════════════
-// TOPICS & THEORY
+// TOPICS & THEORY CONTENT
 // ════════════════════════════════════════════════════════════
 const TOPICS = {
   logica: {
-    name: 'Lógica Proposicional',
-    icon: '🧠',
+    name: '🧠 Lógica Proposicional', icon: '🧠',
     theory: `
       <div class="theory-block">
         <h3>📌 ¿Qué es una proposición?</h3>
         <p>Una <strong>proposición</strong> es una oración declarativa que puede ser <strong>Verdadera (V)</strong> o <strong>Falsa (F)</strong>, pero no ambas a la vez.</p>
-        <div class="highlight-box">✔ "Argentina es campeón del mundo" — es proposición (puede ser V o F)<br>✗ "¿Cenamos?" — NO es proposición (es pregunta, sin valor de verdad)</div>
-        <p>Las proposiciones se clasifican en:</p>
+        <div class="highlight-box">✔ "Argentina es campeón del mundo" — es proposición<br>✗ "¿Cenamos?" — NO es proposición (pregunta, sin valor de verdad)</div>
+      </div>
+      <div class="theory-block">
+        <h3>🔗 Conectivos Lógicos</h3>
         <ul>
-          <li><strong>Simples (atómicas):</strong> no contienen conectivos lógicos. Ej: "El 7 es primo"</li>
-          <li><strong>Compuestas (moleculares):</strong> formadas por proposiciones unidas con conectivos.</li>
-        </ul>
-      </div>
-      <div class="theory-block">
-        <h3>🔗 Conectivos lógicos</h3>
-        <div class="truth-table-wrap"><table class="tt">
-          <thead><tr><th>Símbolo</th><th>Nombre</th><th>Descripción</th><th>P=V, Q=F → ?</th></tr></thead>
-          <tbody>
-            <tr><td>¬</td><td>Negación (NOT)</td><td>Invierte el valor</td><td>¬P = F</td></tr>
-            <tr><td>∧</td><td>Conjunción (AND)</td><td>V solo si AMBOS son V</td><td>P∧Q = F</td></tr>
-            <tr><td>∨</td><td>Disyunción (OR)</td><td>V si al menos UNO es V</td><td>P∨Q = V</td></tr>
-            <tr><td>⊕</td><td>XOR (O exclusivo)</td><td>V si exactamente UNO es V</td><td>P⊕Q = V</td></tr>
-            <tr><td>⇒</td><td>Implicación (SI…ENTONCES)</td><td>F solo cuando P=V y Q=F</td><td>P⇒Q = F</td></tr>
-            <tr><td>⇔</td><td>Bicondicional (IFF)</td><td>V si ambos tienen igual valor</td><td>P⇔Q = F</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-      <div class="theory-block">
-        <h3>📊 Tabla de verdad completa</h3>
-        <div class="truth-table-wrap"><table class="tt">
-          <thead><tr><th>P</th><th>Q</th><th>¬P</th><th>P∧Q</th><th>P∨Q</th><th>P⊕Q</th><th>P⇒Q</th><th>P⇔Q</th></tr></thead>
-          <tbody>
-            <tr><td class="T">V</td><td class="T">V</td><td class="F">F</td><td class="T">V</td><td class="T">V</td><td class="F">F</td><td class="T">V</td><td class="T">V</td></tr>
-            <tr><td class="T">V</td><td class="F">F</td><td class="F">F</td><td class="F">F</td><td class="T">V</td><td class="T">V</td><td class="F">F</td><td class="F">F</td></tr>
-            <tr><td class="F">F</td><td class="T">V</td><td class="T">V</td><td class="F">F</td><td class="T">V</td><td class="T">V</td><td class="T">V</td><td class="F">F</td></tr>
-            <tr><td class="F">F</td><td class="F">F</td><td class="T">V</td><td class="F">F</td><td class="F">F</td><td class="F">F</td><td class="T">V</td><td class="T">V</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-      <div class="theory-block">
-        <h3>🔄 Leyes de De Morgan</h3>
-        <div class="highlight-box">
-          <code>¬(P ∧ Q) ≡ ¬P ∨ ¬Q</code> — Ley 1: negación de la conjunción<br><br>
-          <code>¬(P ∨ Q) ≡ ¬P ∧ ¬Q</code> — Ley 2: negación de la disyunción<br><br>
-          <strong>Regla mnemotécnica:</strong> la negación "entra" al paréntesis y el operador cambia (∧↔∨).
-        </div>
-        <p>Ejemplo: "No es que llueva Y haga frío" = "No llueve O no hace frío"</p>
-      </div>
-      <div class="theory-block">
-        <h3>📋 Tautología, Contradicción y Contingencia</h3>
-        <ul>
-          <li><strong>Tautología:</strong> siempre V para cualquier valor. Ej: <code>P ∨ ¬P</code></li>
-          <li><strong>Contradicción:</strong> siempre F. Ej: <code>P ∧ ¬P</code></li>
-          <li><strong>Contingencia:</strong> puede ser V o F según los valores.</li>
+          <li><code>¬p</code> — Negación (NOT)</li>
+          <li><code>p ∧ q</code> — Conjunción (AND) — V solo si ambas son V</li>
+          <li><code>p ∨ q</code> — Disyunción (OR) — V si al menos una es V</li>
+          <li><code>p → q</code> — Condicional — F solo si p=V y q=F</li>
+          <li><code>p ↔ q</code> — Bicondicional — V si ambas tienen igual valor</li>
         </ul>
       </div>`,
-    games: ['logica-vf', 'logica-demorgan']
+    games: ['logica-conectivos', 'logica-tablas']
   },
+
+  algoritmia: {
+    name: '📐 Conceptos de Algoritmia', icon: '📐',
+    theory: `
+      <div class="theory-block">
+        <h3>📌 ¿Qué es un Algoritmo?</h3>
+        <p>Un <strong>algoritmo</strong> (del árabe al-Khowârizmî) es una <strong>sucesión finita y ordenada de instrucciones o pasos</strong> que permiten resolver un problema.</p>
+        <div class="highlight-box green">Un <strong>Programa</strong> es la especificación de un algoritmo en un lenguaje de programación para que pueda ser ejecutado por un procesador.</div>
+        <p>Características de un algoritmo:</p>
+        <ul>
+          <li>Debe ser <strong>preciso</strong> e indicar un ordenamiento lógico de los pasos.</li>
+          <li>Debe tener un <strong>punto particular de inicio</strong>.</li>
+          <li>Debe ser <strong>definido</strong> — sin dobles interpretaciones.</li>
+          <li>Debe ser <strong>general</strong> — contemplar la mayoría de variantes del problema.</li>
+          <li>Debe ser <strong>finito</strong> en tamaño y tiempo de ejecución.</li>
+          <li>Debe ser <strong>comprensible</strong>, claro y fácil de interpretar.</li>
+        </ul>
+      </div>
+      <div class="theory-block">
+        <h3>⚙️ Estructuras de Control</h3>
+        <p>Las estructuras de control definen el orden en que se ejecutan las acciones de un algoritmo. Existen tres tipos fundamentales:</p>
+        <div class="highlight-box">
+          <strong>1. Secuencia:</strong> Las instrucciones se ejecutan una tras otra, en orden estricto.<br>
+          Ejemplo: Oprimir C → Oprimir 1 → Oprimir 2 → Oprimir +
+        </div>
+        <div class="highlight-box amber">
+          <strong>2. Selección (Condicional):</strong> Se ejecutan instrucciones <em>dependiendo</em> de si se cumple una condición.<br>
+          Ejemplo: Si PROMEDIO ≥ 7 entonces Informar "APRUEBA" sino Informar "NO APRUEBA"
+        </div>
+        <div class="highlight-box purple">
+          <strong>3. Repetición (Iteración):</strong> Se repiten instrucciones mientras se cumpla una condición.<br>
+          Ejemplo: Mientras haya alumno → calcular promedio → Repetir
+        </div>
+      </div>
+      <div class="theory-block">
+        <h3>📊 Diagrama de Flujo</h3>
+        <p>El diagrama de flujo es un <strong>lenguaje algorítmico gráfico</strong> que representa visualmente la estructura y el orden de las acciones de un algoritmo.</p>
+        <p>Simbología básica:</p>
+        <ul>
+          <li><strong>Óvalo</strong> → Inicio / Fin del algoritmo</li>
+          <li><strong>Rectángulo</strong> → Acción / proceso / tarea</li>
+          <li><strong>Rombo</strong> → Decisión / condición (con salidas V y F)</li>
+          <li><strong>Flechas</strong> → Dirección del flujo de ejecución</li>
+          <li><strong>Paralelogramo</strong> → Entrada / Salida de datos</li>
+        </ul>
+        <div class="highlight-box">El diagrama de flujo permite <strong>abstraerse del detalle</strong> de las tareas y concentrarse en el ORDEN en que se realizan.</div>
+      </div>
+      <div class="theory-block">
+        <h3>📦 Datos y Variables</h3>
+        <p>Los objetos del <strong>ambiente</strong> son <strong>contenedores de datos</strong> (cajas) que almacenan información durante la ejecución del algoritmo.</p>
+        <p>Cada variable tiene:</p>
+        <ul>
+          <li><strong>Nombre (identificador)</strong>: distingue unívocamente al objeto.</li>
+          <li><strong>Tipo de dato</strong>: qué clase de información almacena.</li>
+        </ul>
+        <div class="highlight-box green">
+          <strong>Tipos de datos:</strong><br>
+          • <code>Entero</code>: números sin decimales (−3, 0, 42)<br>
+          • <code>Real</code>: números con decimales (3.14, −0.5)<br>
+          • <code>Carácter</code>: letras, símbolos ('A', '#')<br>
+          • <code>Lógico</code>: Verdadero o Falso
+        </div>
+        <p>Una <strong>variable</strong> almacena un dato temporalmente y <em>puede cambiar su contenido</em> durante el ciclo de vida del proceso.</p>
+      </div>
+      <div class="theory-block">
+        <h3>🏗️ Paradigmas de Programación</h3>
+        <p>Un <strong>paradigma de programación</strong> es una manera o estilo de programar software basado en una serie de principios, conceptos y técnicas específicas.</p>
+        <ul>
+          <li><strong>P. Imperativa / Estructurada / Procedimental</strong>: usa secuencia, selección y repetición.</li>
+          <li><strong>P. Orientada a Objetos</strong>: organiza el código en objetos con datos y métodos.</li>
+          <li><strong>P. Funcional</strong>: se basa en funciones matemáticas puras.</li>
+          <li><strong>P. Lógica</strong>: basada en reglas y hechos (ej: Prolog).</li>
+        </ul>
+        <div class="highlight-box amber">Python y JavaScript son <strong>multiparadigma</strong>: permiten combinar distintos estilos en un mismo programa.</div>
+      </div>
+      <div class="theory-block">
+        <h3>📝 Lenguajes Algorítmicos</h3>
+        <p>Los lenguajes algorítmicos se clasifican en:</p>
+        <ul>
+          <li><strong>Textuales</strong>: lenguajes naturales, lenguaje del problema, lenguajes de programación (C, Python…).</li>
+          <li><strong>Gráficos</strong>: Diagramas de Flujo, Programación por bloques (Scratch, Gobstones).</li>
+        </ul>
+      </div>`,
+    games: ['alg-control', 'alg-variables', 'alg-flujo']
+  },
+
   algoritmos: {
-    name: 'Algoritmos y Versiones',
-    icon: '⚙️',
+    name: '⚙️ Algoritmos y Versiones', icon: '⚙️',
     theory: `
       <div class="theory-block">
-        <h3>📌 ¿Qué es un algoritmo?</h3>
-        <p>Un <strong>algoritmo</strong> es una secuencia <em>finita, ordenada y precisa</em> de instrucciones que resuelve un problema. Tiene:</p>
-        <ul>
-          <li><strong>Entrada:</strong> datos iniciales del problema</li>
-          <li><strong>Proceso:</strong> conjunto de pasos a ejecutar</li>
-          <li><strong>Salida:</strong> resultado del proceso</li>
-        </ul>
-      </div>
-      <div class="theory-block">
-        <h3>🔧 Refinamiento sucesivo</h3>
-        <p>Técnica para construir algoritmos de forma incremental:</p>
-        <div class="highlight-box">
-          <strong>v1 — Mínimo funcional:</strong> solución básica sin detalles<br>
-          <strong>v2 — Refinada:</strong> con validaciones y casos especiales<br>
-          <strong>v3 — Final (algoritmo):</strong> usando únicamente acciones primitivas
-        </div>
-      </div>
-      <div class="theory-block">
-        <h3>🏗️ Estructuras de control</h3>
-        <ul>
-          <li><strong>Secuencial:</strong> instrucciones una tras otra</li>
-          <li><strong>Selección (Si…Entonces…Sino):</strong> bifurcación según condición</li>
-          <li><strong>Repetición fija (Repetir N veces):</strong> cuando se sabe cuántas veces</li>
-          <li><strong>Repetición condicional (Mientras):</strong> mientras la condición sea V</li>
-        </ul>
-        <div class="highlight-box amber">Elegir entre Repetir y Mientras: si sabés la cantidad exacta → Repetir. Si dependés de una condición → Mientras.</div>
-      </div>
-      <div class="theory-block">
-        <h3>📊 Diagramas de flujo — Símbolos</h3>
-        <ul>
-          <li><strong>⬭ Óvalo:</strong> Inicio / Fin del algoritmo</li>
-          <li><strong>▭ Rectángulo:</strong> Proceso (operación, asignación)</li>
-          <li><strong>◇ Rombo:</strong> Decisión (condición Sí/No)</li>
-          <li><strong>▱ Paralelogramo:</strong> Entrada / Salida de datos</li>
-          <li><strong>→ Flecha:</strong> Flujo de control</li>
-        </ul>
+        <h3>📌 Refinamiento Sucesivo</h3>
+        <p>El refinamiento sucesivo consiste en ir de una <strong>versión general</strong> a una más detallada hasta llegar a las <strong>primitivas</strong> del procesador.</p>
+        <div class="highlight-box">V1 (lenguaje del problema) → V2 (refinada) → V3 (final con primitivas)</div>
       </div>`,
-    games: ['algo-estructura', 'algo-versiones']
+    games: ['alg-primitivas', 'alg-versiones']
   },
+
   hardware: {
-    name: 'Hardware y Software',
-    icon: '💻',
+    name: '💻 Hardware y Software', icon: '💻',
     theory: `
       <div class="theory-block">
-        <h3>📏 Unidades de medida</h3>
-        <div class="truth-table-wrap"><table class="tt">
-          <thead><tr><th>Unidad</th><th>Símbolo</th><th>Equivalencia</th></tr></thead>
-          <tbody>
-            <tr><td>Bit</td><td>b</td><td>Unidad mínima (0 o 1)</td></tr>
-            <tr><td>Byte</td><td>B</td><td>8 bits</td></tr>
-            <tr><td>KiloByte</td><td>KB</td><td>1.024 Bytes</td></tr>
-            <tr><td>MegaByte</td><td>MB</td><td>1.024 KB</td></tr>
-            <tr><td>GigaByte</td><td>GB</td><td>1.024 MB</td></tr>
-            <tr><td>TeraByte</td><td>TB</td><td>1.024 GB</td></tr>
-            <tr><td>PetaByte</td><td>PB</td><td>1.024 TB</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-      <div class="theory-block">
-        <h3>🖥️ Arquitectura de la computadora</h3>
+        <h3>📌 Unidades de Medida</h3>
         <ul>
-          <li><strong>CPU (UCP):</strong> procesa instrucciones. Tiene ALU y UC.</li>
-          <li><strong>Memoria RAM:</strong> volátil, rápida, temporal (interna)</li>
-          <li><strong>Memoria ROM:</strong> no volátil, solo lectura</li>
-          <li><strong>Disco duro / SSD:</strong> almacenamiento secundario, persistente</li>
-          <li><strong>Periféricos de entrada:</strong> teclado, mouse, micrófono, cámara</li>
-          <li><strong>Periféricos de salida:</strong> monitor, impresora, parlantes</li>
-          <li><strong>E/S (mixtos):</strong> pantalla táctil, impresora multifunción</li>
-        </ul>
-      </div>
-      <div class="theory-block">
-        <h3>💾 Software</h3>
-        <div class="highlight-box">
-          <strong>Software de base (sistema):</strong> permite funcionar al hardware. Ej: Windows, Ubuntu, Android, intérprete de comandos.<br><br>
-          <strong>Software de aplicación:</strong> resuelve tareas del usuario. Ej: Word, Zoom, Spotify, Chrome, OpenOffice.
-        </div>
-      </div>
-      <div class="theory-block">
-        <h3>🔌 Puertos comunes</h3>
-        <ul>
-          <li><strong>USB:</strong> dispositivos en general</li>
-          <li><strong>HDMI / VGA:</strong> monitores y proyectores</li>
-          <li><strong>PS/2:</strong> teclado y mouse (legacy)</li>
-          <li><strong>e-SATA:</strong> discos externos de alta velocidad</li>
-          <li><strong>RJ-45:</strong> red ethernet</li>
-          <li><strong>Audio jack:</strong> auriculares y micrófonos</li>
+          <li>1 Byte = 8 bits</li>
+          <li>1 KB = 1024 Bytes</li>
+          <li>1 MB = 1024 KB</li>
+          <li>1 GB = 1024 MB</li>
+          <li>1 TB = 1024 GB</li>
         </ul>
       </div>`,
     games: ['hw-unidades', 'hw-clasificar']
   },
+
   resolucion: {
-    name: 'Resolución de Problemas',
-    icon: '🔍',
+    name: '🔍 Resolución de Problemas', icon: '🔍',
     theory: `
       <div class="theory-block">
-        <h3>🧩 Pensamiento Computacional</h3>
-        <p>El pensamiento computacional es un enfoque para resolver problemas basado en 4 pilares:</p>
+        <h3>📌 Método de Pólya</h3>
         <ul>
-          <li><strong>Descomposición:</strong> dividir el problema en subproblemas más pequeños</li>
-          <li><strong>Reconocimiento de patrones:</strong> identificar similitudes y repeticiones</li>
-          <li><strong>Abstracción:</strong> eliminar detalles irrelevantes, quedarse con lo esencial</li>
-          <li><strong>Algoritmos:</strong> definir los pasos para resolver cada subproblema</li>
+          <li><strong>Comprender</strong> el problema (identificar datos, incógnita, condiciones)</li>
+          <li><strong>Concebir un plan</strong> (descomposición, patrones)</li>
+          <li><strong>Ejecutar</strong> el plan (algoritmo)</li>
+          <li><strong>Mirar hacia atrás</strong> (verificar, optimizar)</li>
         </ul>
-      </div>
-      <div class="theory-block">
-        <h3>📋 Entender el problema</h3>
-        <p>Antes de resolver, analizar:</p>
-        <ul>
-          <li><strong>Objetivo:</strong> ¿qué debo obtener?</li>
-          <li><strong>Estado inicial:</strong> ¿qué datos tengo? (entrada)</li>
-          <li><strong>Estado final:</strong> ¿qué debo mostrar? (salida)</li>
-          <li><strong>Datos desechables:</strong> datos del enunciado que no se usan</li>
-          <li><strong>Restricciones:</strong> condiciones que limitan la solución</li>
-        </ul>
-        <div class="highlight-box green">Ejemplo: "Calcular el área de un rectángulo de 7m×2m en un parque de 42m×22m"<br>→ Desechable: las medidas del parque (42×22) si solo pido el área del rectángulo</div>
-      </div>
-      <div class="theory-block">
-        <h3>🔎 Procesador, ambiente y primitivas</h3>
-        <ul>
-          <li><strong>Procesador:</strong> quién ejecuta las instrucciones (robot, persona, computadora)</li>
-          <li><strong>Ambiente:</strong> entorno donde actúa el procesador</li>
-          <li><strong>Acciones primitivas:</strong> instrucciones mínimas que el procesador puede ejecutar sin ambigüedad</li>
-        </ul>
-        <div class="highlight-box">Ejemplo con calculadora:<br>Primitivas: <code>presionar tecla(n)</code>, <code>presionar operador(+/-/×/÷)</code>, <code>presionar =()</code>, <code>leer pantalla()</code>, <code>presionar C()</code></div>
       </div>`,
     games: ['res-patrones', 'res-descomp']
   }
@@ -1078,155 +805,212 @@ const TOPICS = {
 function openTopic(topicId) {
   const topic = TOPICS[topicId];
   if (!topic) return;
-  const container = document.getElementById('topic-content');
-  container.innerHTML = `
-    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;">
-      <button class="btn btn-ghost btn-sm" onclick="showView('home',document.querySelector('.nav-item'))">← Volver</button>
-      <div class="view-title" style="margin:0;">${topic.icon} ${topic.name}</div>
+  const content = document.getElementById('topic-content');
+  const gamesHtml = topic.games.map((gid,i) => {
+    const g = GAMES[gid];
+    if (!g) return '';
+    return `<button class="topic-tab${i===0?' active':''}" onclick="switchTopicTab('game-area-${topicId}','tabs-${topicId}',this);launchGame('${gid}','${topicId}','tabs-${topicId}',this)">${g.name}</button>`;
+  }).join('');
+
+  content.innerHTML = `
+    <div class="view-title">${topic.name}</div>
+    <div class="topic-tabs" id="tabs-${topicId}">
+      <button class="topic-tab active" onclick="switchTopicTab('tab-theory-${topicId}','tabs-${topicId}',this)">📖 Teoría</button>
+      ${gamesHtml}
     </div>
-    <div class="topic-tabs" id="topic-tabs-${topicId}">
-      <button class="topic-tab active" onclick="switchTopicTab('theory-${topicId}','topic-tabs-${topicId}',this)">📖 Teoría</button>
-      ${topic.games.map((gid,i)=>`<button class="topic-tab" onclick="launchGame('${gid}','${topicId}','topic-tabs-${topicId}',this)">🎮 Juego ${i+1}</button>`).join('')}
+    <div class="tab-content active" id="tab-theory-${topicId}">
+      ${topic.theory}
     </div>
-    <div id="theory-${topicId}" class="tab-content active">
-      <div style="max-width:820px;">${topic.theory}</div>
-    </div>
-    <div id="game-area-${topicId}" class="tab-content"></div>`;
+    <div class="tab-content" id="game-area-${topicId}"></div>`;
   showView('topics', document.querySelectorAll('.nav-item')[1]);
 }
 
-function switchTopicTab(showId, tabsId, btn) {
-  const parent = document.getElementById(tabsId).closest('.view, #topic-content');
-  parent.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.getElementById(tabsId).querySelectorAll('.topic-tab').forEach(b => b.classList.remove('active'));
-  document.getElementById(showId).classList.add('active');
+function switchTopicTab(targetId, tabsId, btn) {
+  document.querySelectorAll(`#${tabsId} .topic-tab`).forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  // hide all tab-content siblings
+  const parent = document.getElementById(tabsId).parentElement;
+  parent.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  const target = document.getElementById(targetId);
+  if (target) target.classList.add('active');
 }
 
 // ════════════════════════════════════════════════════════════
-// GAME ENGINE
+// GAMES BANK
 // ════════════════════════════════════════════════════════════
 const GAMES = {
 
-  /* ── Lógica: Verdadero o Falso ──────────────────── */
-  'logica-vf': {
-    name: 'Evaluá expresiones lógicas',
-    desc: 'Dados valores de P y Q, determiná si la expresión es V o F',
+  /* ── Lógica: Conectivos ─────────────────────── */
+  'logica-conectivos': {
+    name: '🔗 Conectivos Lógicos',
+    desc: 'Evaluá expresiones con conectivos (¬, ∧, ∨, →, ↔)',
     generate(n) {
-      const pool = [];
-      const ops = [
-        { sym:'P ∧ Q',    fn:(p,q)=>p&&q },
-        { sym:'P ∨ Q',    fn:(p,q)=>p||q },
-        { sym:'¬P',       fn:(p,q)=>!p   },
-        { sym:'¬Q',       fn:(p,q)=>!q   },
-        { sym:'P ⇒ Q',    fn:(p,q)=>!p||q },
-        { sym:'P ⇔ Q',    fn:(p,q)=>p===q },
-        { sym:'¬(P ∧ Q)', fn:(p,q)=>!(p&&q) },
-        { sym:'¬(P ∨ Q)', fn:(p,q)=>!(p||q) },
-        { sym:'¬P ∨ ¬Q',  fn:(p,q)=>!p||!q  },
-        { sym:'¬P ∧ ¬Q',  fn:(p,q)=>!p&&!q  },
-        { sym:'P ⊕ Q',    fn:(p,q)=>p!==q  },
+      const qs = [
+        { text:'¿Cuál es el valor de ¬V?', opts:['V','F','Indefinido','Depende'], ans:1, exp:'La negación invierte el valor. ¬V = F.' },
+        { text:'p=V, q=F. ¿Cuánto es p ∧ q?', opts:['V','F','V o F','Indefinido'], ans:1, exp:'La conjunción (AND) es V solo si AMBAS son V. V ∧ F = F.' },
+        { text:'p=V, q=F. ¿Cuánto es p ∨ q?', opts:['F','V','Indefinido','V o F'], ans:1, exp:'La disyunción (OR) es V si al menos UNA es V. V ∨ F = V.' },
+        { text:'¿Cuándo es F la implicación p → q?', opts:['Siempre','Cuando p=F y q=V','Cuando p=V y q=F','Cuando ambas son F'], ans:2, exp:'p → q es F ÚNICAMENTE cuando el antecedente p es V y el consecuente q es F.' },
+        { text:'p=F, q=F. ¿Cuánto es p ↔ q?', opts:['F','V','Indefinido','Depende de p'], ans:1, exp:'El bicondicional es V cuando ambas tienen el MISMO valor. F ↔ F = V.' },
+        { text:'¿Cuál de estos es el símbolo de la CONJUNCIÓN?', opts:['∨','¬','∧','→'], ans:2, exp:'∧ es el símbolo de conjunción (AND). ∨ es disyunción (OR).' },
+        { text:'¿Qué tipo de conectivo es "¬"?', opts:['Binario','Unario','Ternario','Opcional'], ans:1, exp:'¬ es un conectivo UNARIO — solo opera sobre UNA proposición.' },
+        { text:'p=V, q=V. ¿Cuánto es p → q?', opts:['F','V','Indefinido','Depende'], ans:1, exp:'V → V = V. La implicación solo es F cuando p=V y q=F.' },
+        { text:'"Si llueve, me mojo" — p=llueve (F), q=me mojo (V). ¿La implicación es…?', opts:['V','F','Indefinida','V y F'], ans:0, exp:'F → V = V. Si no llueve (antecedente falso), la implicación es siempre Verdadera.' },
+        { text:'¿Cuál es la TAUTOLOGÍA?', opts:['p ∧ ¬p','p ∨ ¬p','p → ¬p','p ↔ ¬p'], ans:1, exp:'p ∨ ¬p siempre es V (V∨F=V o F∨V=V). Es una tautología (ley del tercero excluido).' },
+        { text:'p=F, q=V. ¿Cuánto es ¬p ∧ q?', opts:['F','V','¬V','¬F'], ans:1, exp:'¬p = ¬F = V. Luego V ∧ V = V.' },
+        { text:'¿Qué afirma la Ley de De Morgan respecto a ¬(p ∧ q)?', opts:['¬p ∧ ¬q','¬p ∨ ¬q','p ∨ q','¬p → ¬q'], ans:1, exp:'De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q. La negación de una conjunción es la disyunción de las negaciones.' },
       ];
-      const bools = [[true,true],[true,false],[false,true],[false,false]];
-      ops.forEach(op => bools.forEach(([p,q]) => {
-        const result = op.fn(p,q);
-        pool.push({
-          type:'logica',
-          text:`Con P = <strong>${p?'V':'F'}</strong> y Q = <strong>${q?'V':'F'}</strong>, ¿cuál es el valor de?`,
-          expr: op.sym,
-          opts: ['Verdadero (V)','Falso (F)'],
-          ans: result ? 0 : 1,
-          exp: `${op.sym} con P=${p?'V':'F'}, Q=${q?'V':'F'} = <strong>${result?'Verdadero':'Falso'}</strong>.`
-        });
-      }));
-      return shuffle(pool).slice(0,n);
+      return shuffle(qs).slice(0,n).map(q=>({type:'lógica',...q}));
     }
   },
 
-  /* ── Lógica: De Morgan ──────────────────────────── */
-  'logica-demorgan': {
-    name: 'Leyes de equivalencia',
-    desc: 'Identificá la expresión equivalente según las leyes lógicas',
+  /* ── Lógica: Tablas de Verdad ───────────────── */
+  'logica-tablas': {
+    name: '📋 Tablas de Verdad',
+    desc: 'Completá y analizá tablas de verdad',
     generate(n) {
       const qs = [
-        { text:'¿Cuál es el equivalente de De Morgan?', expr:'¬(P ∧ Q)', opts:['¬P ∨ ¬Q','¬P ∧ ¬Q','P ∨ Q','¬P → Q'], ans:0, exp:'De Morgan 1: ¬(P∧Q) ≡ ¬P∨¬Q. Distribuís la negación y cambiás ∧ por ∨.' },
-        { text:'¿Cuál es el equivalente de De Morgan?', expr:'¬(P ∨ Q)', opts:['¬P ∨ ¬Q','¬P ∧ ¬Q','P ∧ Q','¬P → Q'], ans:1, exp:'De Morgan 2: ¬(P∨Q) ≡ ¬P∧¬Q. Distribuís la negación y cambiás ∨ por ∧.' },
-        { text:'¿A qué es equivalente esta expresión?', expr:'P ⇒ Q', opts:['¬P ∨ Q','P ∧ ¬Q','¬P ∧ Q','P ∨ Q'], ans:0, exp:'Ley de implicación: P⇒Q ≡ ¬P∨Q.' },
-        { text:'¿Cuál es la doble negación simplificada?', expr:'¬¬P', opts:['P','¬P','P ∧ P','V'], ans:0, exp:'Ley de doble negación: ¬¬P ≡ P.' },
-        { text:'¿Qué ley aplica aquí?', expr:'¬P ∧ ¬Q → ¬(P ∨ Q)', opts:['De Morgan 2','De Morgan 1','Idempotencia','Implicación'], ans:0, exp:'¬P∧¬Q ≡ ¬(P∨Q) es De Morgan 2 aplicado inversamente.' },
-        { text:'¿Cuál es la contingencia? (puede ser V o F)', expr:'', opts:['P ∨ ¬P','P ∧ ¬P','P ∧ Q','P ⊕ P'], ans:2, exp:'P∧Q es contingencia porque depende de los valores de P y Q.' },
-        { text:'¿Cuál es una tautología?', expr:'', opts:['P ∨ ¬P','P ∧ ¬P','P ∧ Q','P ⇒ ¬P'], ans:0, exp:'P∨¬P siempre es Verdadero (tautología). Si P=V → V∨F=V. Si P=F → F∨V=V.' },
-        { text:'¿Cuál es una contradicción?', expr:'', opts:['P ∧ Q','P ∨ Q','P ∧ ¬P','P ⇒ Q'], ans:2, exp:'P∧¬P siempre es Falso: P y ¬P no pueden ser V al mismo tiempo.' },
-        { text:'¿A qué equivale P ⇔ Q?', expr:'', opts:['(P⇒Q) ∧ (Q⇒P)','(P∧Q) ∨ (¬P∧¬Q)','Ambas son correctas','P ∨ Q'], ans:2, exp:'Ambas son equivalentes al bicondicional: la definición formal y la forma por casos.' },
-        { text:'Según De Morgan, ¿qué equivale a ¬P ∨ ¬Q?', expr:'', opts:['¬(P ∧ Q)','¬(P ∨ Q)','P ∧ Q','¬P ∧ ¬Q'], ans:0, exp:'Aplicando De Morgan 1 al revés: ¬P∨¬Q ≡ ¬(P∧Q).' },
+        { text:'¿Cuántas filas tiene la tabla de verdad de UNA proposición?', opts:['1','2','4','8'], ans:1, exp:'Con 1 variable hay 2¹ = 2 combinaciones (V y F).' },
+        { text:'¿Cuántas filas tiene la tabla de verdad de DOS proposiciones?', opts:['2','4','8','16'], ans:1, exp:'Con 2 variables hay 2² = 4 combinaciones: VV, VF, FV, FF.' },
+        { text:'¿Cuántas filas tiene la tabla de p ∧ q ∨ r (3 variables)?', opts:['4','6','8','16'], ans:2, exp:'Con 3 variables hay 2³ = 8 combinaciones posibles.' },
+        { text:'En la tabla de p → q, ¿cuántas filas dan resultado F?', opts:['1','2','3','4'], ans:0, exp:'Solo la fila p=V, q=F da F. Las otras 3 filas (VV, FV, FF) dan V.' },
+        { text:'¿Cuál es el resultado de p ∨ q cuando ambas son F?', opts:['V','F','No definido','Depende'], ans:1, exp:'F ∨ F = F. La disyunción es F solo cuando AMBAS son F.' },
+        { text:'¿Qué es una TAUTOLOGÍA?', opts:['Siempre F','Siempre V','A veces V, a veces F','Indefinida'], ans:1, exp:'Una tautología es una expresión que es Verdadera para TODAS las combinaciones posibles de valores.' },
+        { text:'¿Qué es una CONTRADICCIÓN?', opts:['Siempre F','Siempre V','A veces V, a veces F','Indefinida'], ans:0, exp:'Una contradicción (o antilogismo) es una expresión que es Falsa para TODAS las combinaciones.' },
+        { text:'¿Qué propiedad tiene p ∧ ¬p?', opts:['Tautología','Contradicción','Contingencia','Equivalencia'], ans:1, exp:'p ∧ ¬p siempre es F (V∧F=F o F∧V=F). Es una contradicción.' },
       ];
-      return shuffle(qs).slice(0,n).map(q=>({type:'demorgan',...q}));
+      return shuffle(qs).slice(0,n).map(q=>({type:'lógica',...q}));
     }
   },
 
-  /* ── Algoritmos: Estructuras de control ─────────── */
-  'algo-estructura': {
-    name: 'Estructuras de control',
-    desc: 'Identificá y aplicá estructuras de control correctamente',
+  /* ══════════════════════════════════════════════════
+     ALGORITMIA (Teoría 4 — nuevo contenido del PDF)
+  ══════════════════════════════════════════════════ */
+
+  /* ── Algoritmia: Estructuras de Control ─────── */
+  'alg-control': {
+    name: '🔄 Estructuras de Control',
+    desc: 'Identificá secuencia, selección y repetición en algoritmos',
     generate(n) {
       const qs = [
-        { text:'¿Qué estructura usarías para repetir exactamente 50 veces?', opts:['Mientras','Repetir 50 veces','Si…Entonces','Ninguna'], ans:1, exp:'Cuando la cantidad de repeticiones es conocida y fija, se usa Repetir N veces.' },
-        { text:'Luciano busca local con bicicleta eléctrica. ¿Qué estructura garantiza que sigue buscando hasta encontrarla?', opts:['Si…Entonces','Repetir 5 veces','Mientras (no tiene bici eléctrica)','Secuencial'], ans:2, exp:'El bucle Mientras se repite hasta que la condición sea falsa, es decir, hasta encontrar la bicicleta.' },
-        { text:'¿Cuál es el problema de usar "Si" en vez de "Mientras" para la búsqueda de Luciano?', opts:['No hay problema','Solo verifica UNA vez','Ejecuta dos veces','Es más eficiente'], ans:1, exp:'El "Si" verifica la condición solo una vez. Si hay más de un local sin bicicletas, la solución falla.' },
-        { text:'Para llenar una botella con vasos, sin saber exactamente cuántos vasos necesitás, ¿qué estructura es correcta?', opts:['Repetir 10 veces','Mientras (botella no llena)','Si (botella vacía)','Secuencial'], ans:1, exp:'Mientras la botella no esté llena: agregar agua. El número de vasos es desconocido, por eso se usa Mientras.' },
-        { text:'¿Qué nombre recibe la secuencia finita y precisa de instrucciones que resuelve un problema?', opts:['Diagrama','Algoritmo','Primitiva','Versión'], ans:1, exp:'Un algoritmo es una secuencia finita, ordenada y precisa de instrucciones que resuelve un problema.' },
-        { text:'En refinamiento sucesivo, ¿qué contiene la Versión 1?', opts:['Solo primitivas','Descripción general de alto nivel','Código ejecutable','Diagrama de flujo'], ans:1, exp:'La Versión 1 es una descomposición de alto nivel del problema en tareas generales.' },
-        { text:'¿Qué símbolo del diagrama de flujo representa una decisión (Sí/No)?', opts:['Rectángulo','Óvalo','Rombo','Paralelogramo'], ans:2, exp:'El rombo (◇) representa una condición que puede tener dos salidas: Sí o No.' },
-        { text:'¿Qué símbolo representa entrada/salida en un diagrama de flujo?', opts:['Rectángulo','Óvalo','Rombo','Paralelogramo'], ans:3, exp:'El paralelogramo (▱) representa operaciones de entrada (leer) o salida (mostrar).' },
-        { text:'En el algoritmo: "Calcular el promedio de N números", ¿qué dato es la ENTRADA?', opts:['El promedio','Los N números','El contador','El resultado'], ans:1, exp:'Los N números que ingresa el usuario son los datos de entrada del problema.' },
-        { text:'¿Cuándo se usa Repetir en lugar de Mientras?', opts:['Nunca','Cuando la condición es desconocida','Cuando la cantidad de repeticiones es fija','Siempre'], ans:2, exp:'Repetir N veces se usa cuando sabés exactamente cuántas iteraciones necesitás.' },
+        { text:'¿Cuáles son las tres estructuras de control fundamentales?', opts:['Suma, resta, multiplicación','Secuencia, selección, repetición','Entrada, proceso, salida','Variables, constantes, operadores'], ans:1, exp:'Las tres estructuras de control son: Secuencia, Selección (condicional) y Repetición (iteración).' },
+        { text:'Un algoritmo que ejecuta instrucciones en orden estricto, una tras otra, usa:', opts:['Repetición','Selección','Secuencia','Recursión'], ans:2, exp:'La estructura SECUENCIAL ejecuta las acciones en el orden en que están escritas, de arriba hacia abajo.' },
+        { text:'La instrucción "Si PROMEDIO ≥ 7 entonces APRUEBA sino NO APRUEBA" es:', opts:['Secuencia','Repetición','Selección (condicional)','Iteración'], ans:2, exp:'La estructura de SELECCIÓN (condicional) ejecuta instrucciones dependiendo del valor de una condición.' },
+        { text:'"Mientras haya alumno sin procesar: calcular promedio → Repetir" es:', opts:['Secuencia','Selección','Recursión','Repetición (iteración)'], ans:3, exp:'La REPETICIÓN (iteración) ejecuta un bloque de instrucciones repetidamente mientras se cumpla una condición.' },
+        { text:'El algoritmo para sumar 124+59+3 en calculadora (oprimir C, oprimir 1, oprimir 2…) usa:', opts:['Solo repetición','Solo selección','Solo secuencia','Las tres estructuras'], ans:2, exp:'El algoritmo de la calculadora consiste SOLO de una secuencia de acciones primitivas en orden fijo.' },
+        { text:'¿Cuál estructura usa el diagrama de flujo con un ROMBO?', opts:['Secuencia','Selección (decisión)','Repetición siempre','Ninguna'], ans:1, exp:'El rombo en el diagrama de flujo representa una DECISIÓN — es la estructura de selección.' },
+        { text:'¿Qué estructura de control combina un rombo que vuelve sobre sí mismo?', opts:['Solo selección','Solo secuencia','Repetición (ciclo/loop)','Variables'], ans:2, exp:'La estructura de REPETICIÓN crea un ciclo: el flujo vuelve al inicio del bloque mientras la condición sea V.' },
+        { text:'En el ejemplo del marciano con hierro y carbón, "Repetir 3 veces: ir al carbón → tomar → volver → depositar" es:', opts:['Secuencia simple','Repetición de una secuencia de acciones','Selección anidada','Ninguna de las anteriores'], ans:1, exp:'Es una REPETICIÓN de una secuencia de 4 acciones, ejecutadas 3 veces.' },
+        { text:'"Si A > B, C y D → informar A" aplicada 4 veces (para A, B, C y D) es:', opts:['Una repetición','Una secuencia de cuatro condicionales','Un solo condicional','Una recursión'], ans:1, exp:'Son cuatro estructuras de SELECCIÓN en secuencia, una para cada número.' },
+        { text:'La clave del refinamiento sucesivo es:', opts:['Agregar más variables','Pasar de una descripción general a acciones primitivas','Eliminar condiciones','Usar solo repetición'], ans:1, exp:'El refinamiento sucesivo desglosa un algoritmo desde la versión general hasta llegar a las primitivas del procesador.' },
+        { text:'¿Qué pilar del Pensamiento Computacional equivale a "Algoritmos"?', opts:['Descomposición','Abstracción','Reconocimiento de patrones','Desarrollar una secuencia paso a paso'], ans:3, exp:'El pilar de Algoritmos del Pensamiento Computacional consiste en desarrollar la secuencia paso a paso para resolver el problema.' },
+        { text:'¿Cuál es la salida del algoritmo de promedio si A=8, B=6, C=10?', opts:['24','8','7','9'], ans:1, exp:'(A+B+C)/3 = (8+6+10)/3 = 24/3 = 8.' },
+      ];
+      return shuffle(qs).slice(0,n).map(q=>({type:'algoritmia',...q}));
+    }
+  },
+
+  /* ── Algoritmia: Variables y Datos ──────────── */
+  'alg-variables': {
+    name: '📦 Variables y Tipos de Datos',
+    desc: 'Identificá variables, tipos de datos y su uso en algoritmos',
+    generate(n) {
+      const qs = [
+        { text:'¿Qué es una VARIABLE en algoritmia?', opts:['Un valor fijo que no cambia','Un objeto que almacena un dato y puede cambiar su contenido','Un tipo de dato','Un diagrama de flujo'], ans:1, exp:'Una variable es un objeto (contenedor) que almacena un dato temporalmente y puede cambiar su contenido durante el proceso.' },
+        { text:'¿Cuáles son los dos ATRIBUTOS de una variable?', opts:['Nombre y valor actual','Nombre y tipo de dato','Tipo de dato y valor','Posición y tamaño'], ans:1, exp:'Una variable se define por su NOMBRE (identificador único) y su TIPO DE DATO (qué clase de información almacena).' },
+        { text:'¿Qué tipo de dato usaría para almacenar la nota de un examen (ej: 7.5)?', opts:['Entero','Lógico','Carácter','Real'], ans:3, exp:'El tipo REAL almacena números con decimales como 7.5, 3.14, −0.5, etc.' },
+        { text:'¿Qué tipo de dato es apropiado para "¿El alumno aprueba? (Sí/No)"?', opts:['Entero','Real','Carácter','Lógico'], ans:3, exp:'El tipo LÓGICO almacena valores booleanos: Verdadero o Falso (equivale a Sí/No, 1/0).' },
+        { text:'¿Qué tipo de dato es la letra "A" en un menú de opciones?', opts:['Entero','Real','Carácter','Lógico'], ans:2, exp:'El tipo CARÁCTER almacena un símbolo individual: letra, dígito o símbolo especial entre comillas.' },
+        { text:'¿Cuántas variables usa el algoritmo de potencia m^n (según la teoría)?', opts:['1','2','3','4'], ans:3, exp:'El algoritmo de potencia usa 4 variables: NUMERO (base), POTENCIA (índice), VECES (contador) y PREVIO (cálculo parcial).' },
+        { text:'En el algoritmo de suma de los 15 primeros naturales, ¿qué variable actúa como ACUMULADOR?', opts:['K','Sumatoria','N','PROMEDIO'], ans:1, exp:'La variable SUMATORIA acumula la suma progresiva. K es el contador de qué número se suma en cada paso.' },
+        { text:'¿Qué significa que los contenedores (variables) deben almacenar info de UN SOLO tipo?', opts:['Pueden mezclar números y letras','Cada variable tiene un tipo fijo asignado en su definición','El tipo cambia durante la ejecución','No existe restricción de tipo'], ans:1, exp:'Restricción fundamental: una variable solo puede contener datos de su tipo declarado (entero, real, carácter o lógico).' },
+        { text:'"Definir K como variable entera" es la instrucción primitiva de:', opts:['Asignación','Definición de variable','Lectura','Repetición'], ans:1, exp:'La definición de variable declara el nombre y tipo. "Definir K como variable entera" reserva espacio para un valor entero.' },
+        { text:'¿Cuál es el AMBIENTE en el paradigma de algoritmia computacional?', opts:['El lenguaje de programación','Los objetos (variables) del universo del problema','El procesador','El enunciado'], ans:1, exp:'El AMBIENTE está formado por los objetos (variables) que representan los datos del universo del problema que el procesador manipula.' },
+        { text:'En "T2 Asignar a NUMERO el valor m", ¿qué operación se realiza?', opts:['Definición','Asignación','Lectura','Cálculo'], ans:1, exp:'La ASIGNACIÓN coloca un valor específico en una variable. Es una de las acciones primitivas fundamentales.' },
+        { text:'¿Por qué la solución alternativa 2 del algoritmo de potencia NO es válida (modifica POTENCIA)?', opts:['Porque no usa primitivas','Porque destruye el valor original de POTENCIA que puede necesitarse después','Porque no usa variables','Porque es muy larga'], ans:1, exp:'Si se decrementa POTENCIA durante el ciclo, se pierde el valor original del índice, que podría necesitarse luego (ej: para imprimir m^n).' },
+      ];
+      return shuffle(qs).slice(0,n).map(q=>({type:'algoritmia',...q}));
+    }
+  },
+
+  /* ── Algoritmia: Diagramas de Flujo ─────────── */
+  'alg-flujo': {
+    name: '📊 Diagramas de Flujo',
+    desc: 'Identificá símbolos y estructuras en diagramas de flujo',
+    generate(n) {
+      const qs = [
+        { text:'¿Qué símbolo representa el INICIO y FIN en un diagrama de flujo?', opts:['Rectángulo','Rombo','Óvalo/Elipse','Paralelogramo'], ans:2, exp:'El ÓVALO (o elipse) marca el inicio (C=Comienzo) y el fin (F=Fin) del algoritmo.' },
+        { text:'¿Qué símbolo representa una ACCIÓN o PROCESO?', opts:['Óvalo','Rombo','Rectángulo','Círculo'], ans:2, exp:'El RECTÁNGULO representa una acción, proceso o tarea a realizar (ej: "Calcular PROMEDIO").' },
+        { text:'¿Qué símbolo representa una DECISIÓN o condición?', opts:['Rectángulo','Rombo','Óvalo','Flecha'], ans:1, exp:'El ROMBO representa una decisión. Tiene dos salidas: V (Verdadero) y F (Falso).' },
+        { text:'¿Qué indica la FLECHA en un diagrama de flujo?', opts:['El nombre del algoritmo','La dirección del flujo de ejecución','Un dato de entrada','Una variable'], ans:1, exp:'Las flechas indican la DIRECCIÓN del flujo, es decir, qué instrucción se ejecuta después.' },
+        { text:'En la representación gráfica de la REPETICIÓN, ¿qué ocurre con el flujo?', opts:['Va siempre hacia abajo','Termina en un óvalo','Vuelve hacia atrás creando un ciclo','Va a otro diagrama'], ans:2, exp:'En la estructura de repetición, el flujo VUELVE hacia atrás (hacia el rombo de decisión) creando un ciclo (loop).' },
+        { text:'¿Cuál es la diferencia entre la representación "secuencial" y la "con condicionales" del algoritmo de mayor entre A, B, C, D?', opts:['Ninguna diferencia','La secuencial no muestra los rombos de decisión; la correcta sí','Solo cambia el color','La secuencial usa más variables'], ans:1, exp:'Cuando se usan rectángulos para "Si A>B,C,D informar A" se oculta la estructura condicional. Hay que usar rombos para mostrar correctamente la decisión.' },
+        { text:'En el diagrama del algoritmo de promedio, ¿qué representa el rombo "¿hay alumno sin procesar?"', opts:['Una suma','La condición de la estructura de repetición','Una asignación de variable','El fin del algoritmo'], ans:1, exp:'El rombo es la condición que controla el LOOP: si hay más alumnos (V) se continúa; si no (F) se termina.' },
+        { text('¿Qué estructura gráfica muestra el diagrama de la potencia m^n con un ciclo y contador?', opts:['Secuencia pura','Selección doble','Repetición con contador VECES','Tres selecciones anidadas'], ans:2, exp:'El algoritmo de potencia usa una estructura de REPETICIÓN: el rombo evalúa VECES < POTENCIA y el flujo vuelve al inicio del ciclo.' },
+        { text:'¿Cuántos lados tiene el símbolo de decisión (rombo) en un diagrama de flujo?', opts:['3','4','5','6'], ans:1, exp:'El rombo tiene 4 lados. Generalmente: entrada por arriba, salida V (verdadero) por un lado y salida F (falso) por otro.' },
+        { text:'"Dibujar la base (rectángulo) → Dibujar el poste (línea) → Dibujar el farol (rombo)" corresponde a:', opts:['Repetición','Selección','Secuencia de 3 acciones','Variables'], ans:2, exp:'Es una SECUENCIA pura de 3 acciones ejecutadas en orden, representadas por 3 rectángulos en el diagrama.' },
+      ].filter(Boolean);
+      return shuffle(qs).slice(0,n).map(q=>({type:'algoritmia',...q}));
+    }
+  },
+
+  /* ── Algoritmos: Primitivas ─────────────────── */
+  'alg-primitivas': {
+    name: '🔧 Acciones Primitivas',
+    desc: 'Identificá primitivas, versiones y refinamiento sucesivo',
+    generate(n) {
+      const qs = [
+        { text:'Una ACCIÓN PRIMITIVA es:', opts:['Cualquier instrucción compleja','Una acción que el procesador puede ejecutar directamente sin descomposición','Una variable','Un diagrama de flujo'], ans:1, exp:'Una primitiva es la instrucción más básica que el procesador puede ejecutar directamente (ej: "Oprimir <+>" en calculadora).' },
+        { text:'¿Qué es el REFINAMIENTO SUCESIVO?', opts:['Hacer el algoritmo más largo','Ir de una versión general a versiones cada vez más detalladas hasta llegar a primitivas','Eliminar variables','Mezclar paradigmas'], ans:1, exp:'El refinamiento sucesivo parte de una descripción general (v1) y la desglosa progresivamente hasta llegar a las primitivas del procesador (versión final).' },
+        { text:'¿Cuántas versiones tiene típicamente el proceso de refinamiento sucesivo?', opts:['Solo 1','Exactamente 2','Al menos 3 (general → intermedia → final con primitivas)','No tiene límite fijo pero debe llegar a primitivas'], ans:3, exp:'No hay un número fijo, pero el proceso continúa hasta que TODAS las instrucciones son primitivas del procesador.' },
+        { text:'En el ejemplo de la calculadora, "Calcular 124+59+3" en una v1 y "Oprimir C → 1 → 2 → 4 → + → 5 → 9 → + → 3 → =" en v3, ¿cuál es primitiva?', opts:['Solo la v1','Solo la v3','Ambas','Ninguna'], ans:1, exp:'Solo la v3 usa primitivas ("Oprimir <C>", "Oprimir <1>"…). "Calcular" es aún una descripción de alto nivel, no una primitiva.' },
+        { text:'¿Qué se entiende por AMBIENTE en el contexto de un algoritmo computacional?', opts:['El entorno visual del programa','Los objetos (variables) del universo del problema','El procesador','El lenguaje de programación'], ans:1, exp:'El AMBIENTE es el conjunto de objetos (variables) que representan los datos del universo del problema.' },
+        { text:'¿Cuál es la restricción principal al resolver el problema de las baldosas "AreaH/AreaB"?', opts:['No se puede dividir','AreaB no puede ser 0 (división por cero)','Debe ser un número primo','No hay restricción'], ans:1, exp:'La restricción principal es que AreaB (área de la baldosa) debe ser mayor a 0 para evitar la división por cero.' },
+        { text:'¿Qué pilar del Pensamiento Computacional equivale a "Abstracción" en Pólya?', opts:['Ejecutar el plan','Mirar hacia atrás','Comprender el problema (identificar datos relevantes)','Concebir un plan'], ans:2, exp:'La ABSTRACCIÓN corresponde a la etapa de "comprender el problema": identificar datos relevantes e ignorar los detalles irrelevantes.' },
       ];
       return shuffle(qs).slice(0,n).map(q=>({type:'algoritmos',...q}));
     }
   },
 
-  /* ── Algoritmos: Versiones ──────────────────────── */
-  'algo-versiones': {
-    name: 'Versiones y primitivas',
-    desc: 'Analizá secuencias de pasos primitivos',
+  /* ── Algoritmos: Versiones ──────────────────── */
+  'alg-versiones': {
+    name: '📋 Versiones de Algoritmos',
+    desc: 'Identificá y analizá versiones de algoritmos del problema',
     generate(n) {
       const qs = [
-        { text:'¿Cuál es el orden correcto de refinamiento sucesivo?', opts:['v3→v2→v1','v1→v2→v3','v2→v1→v3','Cualquier orden'], ans:1, exp:'Se parte de v1 (general), se refina a v2 (más detallada) y v3 es la versión final con primitivas.' },
-        { text:'Una acción primitiva es:', opts:['Cualquier instrucción','Una instrucción mínima e indivisible que el procesador puede ejecutar sin ambigüedad','Un algoritmo completo','Una versión simplificada'], ans:1, exp:'Las acciones primitivas son instrucciones atómicas que el procesador ejecuta directamente.' },
-        { text:'"Avanzar <4>" es ejemplo de:', opts:['Estructura de control','Acción primitiva','Variable','Algoritmo'], ans:1, exp:'"Avanzar <4>" es una primitiva específica: le dice al procesador exactamente qué hacer (mover 4 casillas).' },
-        { text:'¿Qué define el AMBIENTE en el lenguaje del problema?', opts:['Las primitivas disponibles','El entorno donde actúa el procesador','El resultado del algoritmo','El tipo de dato'], ans:1, exp:'El ambiente describe el entorno/contexto donde opera el procesador.' },
-        { text:'En el problema de Margarita (tortuga), ¿qué permite simplificar el algoritmo?', opts:['Usar más variables','Identificar un patrón repetitivo y usar Repetir','Eliminar pasos','Cambiar el procesador'], ans:1, exp:'Si hay acciones que se repiten con un patrón claro, se pueden encapsular en un Repetir N veces.' },
-        { text:'¿Cuál de estas es una versión FINAL válida de "calcular N/M con calculadora"?', opts:['T1: Dividir. T2: Mostrar','Presionar C → teclar 2907 → presionar ÷ → teclar 25 → presionar =','Calcular el cociente','Usar operación matemática'], ans:1, exp:'La versión final usa SOLO primitivas del procesador (teclas específicas de la calculadora).' },
-        { text:'¿Qué pasa si en una v3 final se usa "calcular el área" en vez de primitivas?', opts:['Es correcto','No es válido porque no es una primitiva definida','Es una versión 2','Depende del contexto'], ans:1, exp:'"Calcular el área" no es primitiva a menos que esté definida como tal. La v3 debe usar solo las primitivas declaradas.' },
-      ];
+        { text:'¿Cuál de las siguientes es una versión VÁLIDA FINAL del algoritmo de promedio (3 notas)?', opts:['Calcular el promedio','T1: Pedir A, T2: Pedir B, T3: Pedir C, T4: SUMAR=A+B+C, T5: PROM=SUMAR/3, T6: Informar PROM','Solo calcular','Ninguna'], ans:1, exp:'La versión final debe usar solo primitivas: pedir datos, calcular (suma y división son primitivas aritméticas), e informar.' },
+        { text('¿Qué estructura usa el algoritmo de suma de los 15 primeros naturales con K y Sumatoria?', opts:['Solo secuencia','Solo selección','Repetición con contador','Selección y repetición'], ans:2, exp:'El algoritmo usa "Repetir 14 veces: Sumatoria = Sumatoria + K; K = K + 1" — una estructura de REPETICIÓN con contador.' },
+        { text:'¿Por qué la solución "Informar (1+2+3+…+15)" NO necesita variables?', opts:['Porque usa muchas variables','Porque el resultado es fijo — no necesita almacenar valores intermedios','Porque no tiene repetición','Porque no tiene primitivas'], ans:1, exp:'Si el resultado es una constante calculable directamente (1+2+…+15=120), no se necesitan variables. La alternativa 2 con K y Sumatoria sí las necesita para generalizar.' },
+        { text('¿Qué diferencia hay entre el algoritmo "mientras VECES<POTENCIA" y "mientras POTENCIA>1"?', opts:['No hay diferencia','El segundo destruye el valor original de POTENCIA al decrementarlo','El primero es incorrecto','Solo cambia el nombre de variables'], ans:1, exp:'Si se decrementa POTENCIA en el loop, se pierde el valor original del índice. Por eso se usa una variable separada VECES como contador.' },
+        { text('Dado m=8, n=3, ¿cuántas multiplicaciones realiza el algoritmo de potencia?', opts:['2','3','4','8'], ans:1, exp:'8³ = 8×8×8 requiere 3 multiplicaciones. El contador VECES va de 1 a 3 (condición VECES<3 → se ejecuta 2 veces con PREVIO inicial=8, dando 3 multiplicaciones totales si PREVIO se inicializa en 1).' },
+        { text:'¿Cuál es el valor de PREVIO al finalizar el algoritmo de 8³ (con PREVIO inicial=1)?', opts:['8','64','512','256'], ans:2, exp:'8³ = 512. PREVIO: 1 → 8 → 64 → 512 (3 multiplicaciones por 8).' },
+        { text:'¿Qué indica el símbolo C (óvalo con C) al inicio de un diagrama de flujo?', opts:['Condición','Comienzo (inicio del algoritmo)','Contador','Condicional'], ans:1, exp:'El óvalo con "C" indica el COMIENZO (inicio) del algoritmo. El óvalo con "F" indica el Fin.' },
+        { text('¿Cuál es el propósito de la variable PREVIO en el algoritmo de potencia?', opts:['Contar las repeticiones','Almacenar el resultado parcial de cada multiplicación para usarlo en la siguiente','Guardar la base','Guardar el exponente'], ans:1, exp:'PREVIO mantiene el cálculo parcial (m^1, m^2, m^3…) para que en cada iteración se multiplique por m, obteniendo el resultado acumulado.' },
+      ].filter(Boolean);
       return shuffle(qs).slice(0,n).map(q=>({type:'algoritmos',...q}));
     }
   },
 
-  /* ── Hardware: Unidades ─────────────────────────── */
+  /* ── Hardware: Unidades ─────────────────────── */
   'hw-unidades': {
-    name: 'Unidades de medida',
+    name: '📏 Unidades de medida',
     desc: 'Calculá y convertí unidades de información',
     generate(n) {
       const qs = [
         { text:'¿Cuántos bytes tiene 1 KB?', opts:['1000','1024','512','2048'], ans:1, exp:'1 KB = 1024 Bytes. Se usa potencia de 2 (2¹⁰).' },
         { text:'¿Cuántos MB tiene 1 GB?', opts:['1000','1024','512','100'], ans:1, exp:'1 GB = 1024 MB.' },
-        { text:'¿Cuántos archivos de 3 MB caben en 15 GB? (15×1024=15360 MB)', opts:['5000','5120','4000','3000'], ans:1, exp:'15 GB = 15360 MB. 15360 / 3 = 5120 archivos.' },
-        { text:'¿Cuántos caracteres se almacenan en 1 MB? (1 char = 1 Byte)', opts:['1000','1048576','1024','2048'], ans:1, exp:'1 MB = 1024 KB = 1024×1024 B = 1.048.576 bytes = 1.048.576 caracteres.' },
-        { text:'¿Cuántos GB son 3.145.728 MB?', opts:['3072','3000','3072.5','4096'], ans:0, exp:'3.145.728 / 1024 = 3072 GB.' },
-        { text:'¿Cuál es la unidad de medida MAYOR?', opts:['GB','TB','MB','PB'], ans:3, exp:'PetaByte (PB) > TeraByte (TB) > GigaByte (GB) > MegaByte (MB).' },
         { text:'¿Cuántos bits tiene 1 Byte?', opts:['4','8','16','2'], ans:1, exp:'1 Byte = 8 bits. Es la unidad básica de almacenamiento.' },
         { text:'"01001000" en ASCII representa la letra:', opts:['H','h','A','8'], ans:0, exp:'01001000 = 0x48 = 72 decimal = H en ASCII (mayúscula).' },
-        { text:'Un pendrive de 8 GB, ¿cuántos caracteres puede almacenar aproximadamente?', opts:['8 mil','8 millones','8 mil millones','8 billones'], ans:2, exp:'8 GB = 8×1024×1024×1024 Bytes ≈ 8.589 millones de KB ≈ 8 mil millones de chars.' },
         { text:'¿Qué tipo de memoria es VOLÁTIL?', opts:['ROM','SSD','RAM','HDD'], ans:2, exp:'La RAM es volátil: pierde su contenido al apagar la computadora.' },
+        { text:'¿Cuál es la unidad de medida MAYOR?', opts:['GB','TB','MB','PB'], ans:3, exp:'PetaByte (PB) > TeraByte (TB) > GigaByte (GB) > MegaByte (MB).' },
+        { text:'¿Cuántos archivos de 3 MB caben en 15 GB? (15×1024=15360 MB)', opts:['5000','5120','4000','3000'], ans:1, exp:'15 GB = 15360 MB. 15360 / 3 = 5120 archivos.' },
       ];
       return shuffle(qs).slice(0,n).map(q=>({type:'hardware',...q}));
     }
   },
 
-  /* ── Hardware: Clasificar ───────────────────────── */
+  /* ── Hardware: Clasificar ───────────────────── */
   'hw-clasificar': {
-    name: 'Clasificación de componentes',
+    name: '🖥️ Componentes y Software',
     desc: 'Clasificá periféricos, software y componentes de hardware',
     generate(n) {
       const qs = [
@@ -1235,49 +1019,40 @@ const GAMES = {
         { text:'¿Cuál es periférico de ENTRADA?', opts:['Monitor','Impresora','Proyector','Teclado'], ans:3, exp:'El teclado envía datos al sistema — es periférico de entrada.' },
         { text:'¿Cuál es periférico de SALIDA?', opts:['Lector de huella','Cámara web','Proyector multimedia','Touchpad'], ans:2, exp:'El proyector muestra información al usuario — es periférico de salida.' },
         { text:'¿Cuál es periférico de ENTRADA/SALIDA?', opts:['Microfono','Pantalla táctil','Teclado','Escáner'], ans:1, exp:'La pantalla táctil recibe input (touch) y muestra output — es E/S.' },
-        { text:'¿Cuál es memoria SECUNDARIA?', opts:['RAM','Caché','Registros','Disco SSD'], ans:3, exp:'El SSD es almacenamiento secundario: no volátil, mayor capacidad pero más lento que la RAM.' },
         { text:'¿Qué función cumple la CPU?', opts:['Almacenar datos','Procesar instrucciones y coordinar el sistema','Mostrar imágenes','Conectar periféricos'], ans:1, exp:'La CPU (Unidad Central de Procesamiento) ejecuta instrucciones y coordina todos los componentes.' },
-        { text:'¿Para qué sirve el puerto HDMI?', opts:['Conectar teclado','Conectar monitor o proyector','Conectar disco externo','Conectar auriculares'], ans:1, exp:'HDMI transmite señal de video y audio digital, usado para monitores y proyectores.' },
         { text:'¿Qué diferencia a un HDD de un SSD?', opts:['El HDD es más rápido','El SSD usa partes mecánicas','El SSD es más rápido y sin partes móviles','No hay diferencia'], ans:2, exp:'SSD (Solid State Drive) usa chips de memoria flash — más rápido, silencioso y resistente que el HDD mecánico.' },
-        { text:'¿Android es software de base o de aplicación?', opts:['Aplicación','Base (sistema operativo)','Ambos','Ninguno'], ans:1, exp:'Android es un sistema operativo móvil — software de base que gestiona el hardware del celular.' },
       ];
       return shuffle(qs).slice(0,n).map(q=>({type:'hardware',...q}));
     }
   },
 
-  /* ── Resolución: Patrones ───────────────────────── */
+  /* ── Resolución: Patrones ───────────────────── */
   'res-patrones': {
-    name: 'Reconocimiento de patrones',
+    name: '🔎 Reconocimiento de Patrones',
     desc: 'Identificá patrones y continuá series',
     generate(n) {
       const qs = [
         { text:'Serie: 1, 9, 2, 8, 3, 7, __, __', opts:['4, 6','6, 4','8, 2','8, 10'], ans:0, exp:'Patrón: pares crecientes (1,2,3…) e impares decrecientes (9,8,7…). Siguiente: 4, 6.' },
-        { text:'Serie: 1/2, 2/4, 3/6, 4/8, __, __', opts:['5/8, 6/8','5/10, 6/12','5/9, 6/11','5/10, 6/10'], ans:1, exp:'Patrón: numerador +1, denominador +2. Siguiente: 5/10, 6/12.' },
-        { text:'¿Qué pilar del pensamiento computacional aplica al identificar que una serie numérica tiene un patrón?', opts:['Descomposición','Abstracción','Reconocimiento de patrones','Algoritmos'], ans:2, exp:'Identificar regularidades o similitudes es el pilar de Reconocimiento de patrones.' },
-        { text:'Para resolver "robot que recoge pelotas en 5 casillas", ¿cuál es el patrón?', opts:['Sin patrón','Avanzar 1 + tomar (se repite 5 veces)','Girar a la derecha','Ninguno'], ans:1, exp:'El par (avanzar 1 casilla, tomar pelota) se repite 5 veces — ese es el patrón.' },
-        { text:'¿Qué pilar permite ignorar "el parque mide 42×22 m" si el problema solo pide el área de la rampa?', opts:['Descomposición','Reconocimiento de patrones','Abstracción','Algoritmos'], ans:2, exp:'La abstracción permite identificar los datos relevantes e ignorar los que no son necesarios.' },
+        { text:'¿Qué pilar aplica al identificar que una serie numérica tiene un patrón?', opts:['Descomposición','Abstracción','Reconocimiento de patrones','Algoritmos'], ans:2, exp:'Identificar regularidades o similitudes es el pilar de Reconocimiento de patrones.' },
         { text:'¿Qué es la DESCOMPOSICIÓN en pensamiento computacional?', opts:['Identificar patrones','Dividir un problema complejo en subproblemas más simples','Crear un algoritmo','Ignorar datos'], ans:1, exp:'La descomposición consiste en dividir el problema grande en partes más manejables.' },
-        { text:'Un robot en grilla 6×5 debe recoger satélites en filas alternas. El patrón es:', opts:['Sin patrón','Recorrer fila completa, avanzar 2, repetir','Girar siempre a izquierda','Moverse en diagonal'], ans:1, exp:'Cada fila con satélites sigue el mismo recorrido horizontal — el patrón es la fila completa que se repite.' },
-        { text:'¿Qué son los DATOS DESECHABLES en un problema?', opts:['Datos que siempre se usan','Datos del enunciado que no son necesarios para la solución','Datos de salida','Restricciones'], ans:1, exp:'Son datos presentes en el enunciado que no se usan en la resolución del problema.' },
+        { text('¿Qué pilar permite ignorar datos irrelevantes del enunciado?', opts:['Descomposición','Reconocimiento de patrones','Abstracción','Algoritmos'], ans:2, exp:'La abstracción permite identificar los datos relevantes e ignorar los que no son necesarios.' },
+        { text:'¿Cuándo se usa la estructura de REPETICIÓN en lugar de escribir la acción N veces?', opts:['Nunca','Cuando una acción se repite con un patrón regular','Solo en programas cortos','Solo en cálculos numéricos'], ans:1, exp:'Si hay un patrón repetitivo (como transportar 3 unidades de carbón de a una), se usa Repetir N veces para simplificar.' },
       ];
       return shuffle(qs).slice(0,n).map(q=>({type:'resolucion',...q}));
     }
   },
 
-  /* ── Resolución: Descomposición ─────────────────── */
+  /* ── Resolución: Descomposición ─────────────── */
   'res-descomp': {
-    name: 'Análisis de problemas',
-    desc: 'Analizá enunciados e identificá estados inicial y final',
+    name: '🔬 Análisis de Problemas',
+    desc: 'Analizá enunciados e identificá estados, datos y restricciones',
     generate(n) {
       const qs = [
         { text:'"Calcular el área de una rampa rectangular de 7m×2m". ¿Cuál es el ESTADO FINAL?', opts:['Los valores 7 y 2','El área calculada (14 m²)','El tipo de figura','El parque completo'], ans:1, exp:'El estado final es el resultado que debemos obtener y mostrar: el área = 7×2 = 14 m².' },
         { text:'"Dados N números positivos, calcular el promedio". ¿Cuál es el ESTADO INICIAL?', opts:['El promedio','El valor N','Los N números positivos ingresados','El resultado'], ans:2, exp:'El estado inicial son los datos de entrada: los N números que ingresa el usuario.' },
-        { text:'¿Cuál de estas frases es una PROPOSICIÓN SIMPLE?', opts:['¿Cenamos?','El número 7 es primo','¡Soña!','Quizás fue oportuno'], ans:1, exp:'"El número 7 es primo" puede ser V o F — es proposición. Las preguntas y exclamaciones no son proposiciones.' },
-        { text:'"5 es menor que 3" es una proposición:', opts:['Simple y verdadera','Simple y falsa','Compuesta','No es proposición'], ans:1, exp:'Es una proposición simple (no tiene conectivos) y es Falsa porque 5 > 3.' },
-        { text:'La expresión "X² > 36" sin valor asignado a X es:', opts:['Proposición simple','Proposición compuesta','Proposición abierta (no se puede evaluar)','Tautología'], ans:2, exp:'Sin conocer el valor de X no podemos determinar si es V o F. Es una proposición abierta.' },
-        { text:'¿Cuál de estos enunciados es proposición CERRADA?', opts:['X > 5','Sen(x) > 0.5','144 = 11','Alguien es actor famoso'], ans:2, exp:'"144 = 11" es Falsa pero tiene valor de verdad determinado — es proposición cerrada.' },
-        { text:'Para resolver "¿7 es primo?", ¿qué conocimiento previo necesitás?', opts:['Álgebra matricial','Definición de número primo','Cálculo diferencial','Estadística'], ans:1, exp:'Necesitás saber que un número primo tiene exactamente dos divisores: 1 y él mismo.' },
+        { text:'¿Cuál de estas es una PROPOSICIÓN SIMPLE?', opts:['¿Cenamos?','El número 7 es primo','¡Soña!','Quizás fue oportuno'], ans:1, exp:'"El número 7 es primo" puede ser V o F — es proposición. Las preguntas y exclamaciones no son proposiciones.' },
         { text:'¿Cuál es la RESTRICCIÓN en "calcular promedio de 50 números POSITIVOS"?', opts:['El valor 50','El promedio','Los números deben ser positivos','La operación de suma'], ans:2, exp:'La restricción es que los números deben ser positivos. Debés validar esta condición en el algoritmo.' },
+        { text('La expresión "X² > 36" sin valor asignado a X es:', opts:['Proposición simple','Proposición compuesta','Proposición abierta (no se puede evaluar)','Tautología'], ans:2, exp:'Sin conocer el valor de X no podemos determinar si es V o F. Es una proposición abierta.' },
       ];
       return shuffle(qs).slice(0,n).map(q=>({type:'resolucion',...q}));
     }
@@ -1320,11 +1095,7 @@ function startGame(gameId, topicId) {
   const g = GAMES[gameId];
   const qty = gameState[gameId]?.qty || 10;
   const questions = g.generate(qty);
-  gameState[gameId] = {
-    questions, topicId, gameId,
-    current: 0, correct: 0, wrong: 0,
-    answered: false, startTime: Date.now()
-  };
+  gameState[gameId] = { questions, topicId, gameId, current: 0, correct: 0, wrong: 0, answered: false, startTime: Date.now() };
   renderGameQuestion(gameId);
 }
 
@@ -1333,13 +1104,11 @@ function renderGameQuestion(gameId) {
   if (!gs) return;
   const container = document.getElementById(`game-run-${gameId}`);
   container.style.display = 'block';
-
   const q = gs.questions[gs.current];
   const num = gs.current + 1;
   const total = gs.questions.length;
   const pct = Math.round((num - 1) / total * 100);
   const elapsed = Math.round((Date.now() - gs.startTime) / 1000);
-
   container.innerHTML = `
     <div class="game-header">
       <div class="game-title-block">
@@ -1371,58 +1140,45 @@ function answerGame(gameId, idx) {
   const gs = gameState[gameId];
   if (!gs || gs.answered) return;
   gs.answered = true;
-
   const q = gs.questions[gs.current];
   const correct = idx === q.ans;
   if (correct) gs.correct++; else gs.wrong++;
-
   document.querySelectorAll(`[id^="opt-${gameId}-"]`).forEach((b,i) => {
     b.disabled = true;
     if (i === q.ans) b.classList.add('correct');
     else if (i === idx && !correct) b.classList.add('wrong');
   });
-
   const fb = document.getElementById(`qfb-${gameId}`);
   fb.innerHTML = (correct ? '✓ ¡Correcto! ' : '✗ Incorrecto. ') + (q.exp || '');
   fb.className = 'q-feedback show ' + (correct ? 'ok' : 'ko');
-
-  const nextBtn = document.getElementById(`next-${gameId}`);
-  nextBtn.className = 'next-btn show';
+  document.getElementById(`next-${gameId}`).className = 'next-btn show';
 }
 
 function nextGameQ(gameId) {
   const gs = gameState[gameId];
   if (!gs) return;
   gs.current++;
-  if (gs.current >= gs.questions.length) {
-    showGameScore(gameId);
-  } else {
-    renderGameQuestion(gameId);
-  }
+  if (gs.current >= gs.questions.length) showGameScore(gameId);
+  else renderGameQuestion(gameId);
 }
 
-function showGameScore(gameId) {
+async function showGameScore(gameId) {
   const gs = gameState[gameId];
   if (!gs) return;
   const total = gs.questions.length;
   const pct = Math.round(gs.correct / total * 100);
   const duration = Math.round((Date.now() - gs.startTime) / 1000);
-
-  // Scoring: base points + time bonus + streak bonus
   const baseScore = gs.correct * 10;
   const timeBonus = Math.max(0, Math.round(100 - duration * 0.3));
   const accBonus = pct >= 90 ? 50 : pct >= 70 ? 25 : 0;
   const totalScore = baseScore + timeBonus + accBonus;
 
-  saveGameResult(gs.topicId, totalScore, gs.correct, total, duration);
+  await saveGameResult(gs.topicId, totalScore, gs.correct, total, duration);
 
+  const rank = await getUserRank();
   const color = pct >= 70 ? 'var(--green)' : pct >= 40 ? 'var(--amber)' : 'var(--red)';
   const msgs = [[90,'🏆 ¡Excelente! Dominás el tema.'],[70,'🎯 ¡Muy bien! Seguí practicando.'],[50,'📚 Bien, pero repasá los puntos flojos.'],[0,'💡 Volvé a leer la teoría y volvé a intentarlo.']];
   const msg = msgs.find(m => pct >= m[0])[1];
-
-  // Weak topic analysis
-  const tp = currentUser?.topic_progress[gs.topicId];
-  const tpPct = tp && tp.total > 0 ? Math.round(tp.total_correct/tp.total*100) : pct;
   const improveMsg = pct < 70
     ? `💡 Para mejorar en este tema: volvé a leer la sección de <strong>Teoría</strong> y prestá atención a los conceptos donde fallaste.`
     : `✅ Buen rendimiento. Probá un tema diferente para seguir acumulando XP.`;
@@ -1440,13 +1196,13 @@ function showGameScore(gameId) {
         <div class="sc-stat"><div class="n" style="color:var(--red);">${gs.wrong}</div><div class="l">Incorrectas</div></div>
         <div class="sc-stat"><div class="n" style="color:var(--cyan);">+${totalScore}</div><div class="l">XP ganados</div></div>
         <div class="sc-stat"><div class="n" style="color:var(--amber);">${duration}s</div><div class="l">Tiempo</div></div>
-        <div class="sc-stat"><div class="n" style="color:var(--purple);">+${timeBonus}</div><div class="l">Bonus tiempo</div></div>
-        <div class="sc-stat"><div class="n" style="color:var(--text2);">#${getUserRank()}</div><div class="l">Ranking</div></div>
+        <div class="sc-stat"><div class="n" style="color:var(--purple);">+${timeBonus}</div><div class="l">Bonus</div></div>
+        <div class="sc-stat"><div class="n" style="color:var(--text2);">#${rank}</div><div class="l">Ranking</div></div>
       </div>
       <div class="improve-box">
         <strong>📊 Análisis de tu desempeño</strong>
         ${improveMsg}
-        ${currentUser?.weak_topics.length > 0 ? `<br><br>⚠️ Temas a reforzar en general: <strong style="color:var(--amber);">${currentUser.weak_topics.join(', ')}</strong>` : ''}
+        ${currentUser?.weak_topics.length > 0 ? `<br><br>⚠️ Temas a reforzar: <strong style="color:var(--amber);">${currentUser.weak_topics.join(', ')}</strong>` : ''}
       </div>
       <div style="display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;">
         <button class="btn btn-cyan" onclick="startGame('${gameId}','${gs.topicId}')">↺ Jugar de nuevo</button>
@@ -1455,7 +1211,7 @@ function showGameScore(gameId) {
       </div>
     </div>`;
 
-  showToast(`+${totalScore} XP ganados!`, 'ok');
+  showToast(`+${totalScore} XP ganados! 🌐 Ranking actualizado`, 'ok');
   refreshHome();
 }
 
@@ -1469,15 +1225,14 @@ function showToast(msg, type) {
   t.className = `toast ${type}`;
   t.textContent = msg;
   document.body.appendChild(t);
-  setTimeout(() => t.remove(), 2800);
+  setTimeout(() => t.remove(), 3000);
 }
 
 // ════════════════════════════════════════════════════════════
 // INIT
 // ════════════════════════════════════════════════════════════
-window.addEventListener('load', () => {
-  updateDecoStats();
-  // If user already stored, offer fast login
+window.addEventListener('load', async () => {
+  await updateDecoStats();
   const last = db.users[db.users.length - 1];
   if (last) document.getElementById('name-input').placeholder = `Continuar como ${last.name}…`;
 });
